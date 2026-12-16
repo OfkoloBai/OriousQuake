@@ -24,6 +24,16 @@ OriousQuake 是一款 Android 平台的地震预警与地震速报客户端，�
 
 本仓库仅发布正式版安装包与发布说明，**不提供源代码**。
 
+## 截图
+
+| 首页 · 监测状态与最近地震 | 地震信息 · 多来源筛选与排序 |
+| --- | --- |
+| <img src="screenshots/home.png" width="320" alt="首页"> | <img src="screenshots/earthquakes.png" width="320" alt="地震信息"> |
+| **筛选** · 震级/烈度范围与起止时间 | **EEW 履历** · 预警记录与接收时间 |
+| <img src="screenshots/filter.png" width="320" alt="筛选"> | <img src="screenshots/eew-history.png" width="320" alt="EEW 履历"> |
+| **EEW 链条** · 多报事件与报告详情 | **预警阈值** · 分级通知与全屏警报 |
+| <img src="screenshots/eew-chain.png" width="320" alt="EEW 链条"> | <img src="screenshots/thresholds.png" width="320" alt="预警阈值"> |
+
 ## 下载与安装
 
 最新版本见 [Releases](https://github.com/OfkoloBai/OriousQuake/releases/latest)：
@@ -55,12 +65,6 @@ OriousQuake 是**闭源专有软件**，著作权归 Orious Studio 所有。
 - 未经 Orious Studio 事先书面许可，不得修改、翻译、反向工程、反编译、商用或再分发；
 - 本软件按“现状”提供，不附带任何明示或默示担保；
 - 第三方开源组件遵循其各自许可证，可在应用内“设置 > 关于 > 开源许可”查看。
-
-## 截图
-
-| 关于页 | 许可协议全文 |
-| --- | --- |
-| ![关于](screenshots/about-license.png) | ![许可协议](screenshots/eula.png) |
 
 ## 数据来源
 
