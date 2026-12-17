@@ -33,6 +33,8 @@ OriousQuake 对个人用户免费提供，可在自有设备上安装并用于�
 | <img src="screenshots/filter.png" width="320" alt="筛选"> | <img src="screenshots/eew-history.png" width="320" alt="EEW 履历"> |
 | **EEW 链条** · 多报事件与报告详情 | **预警阈值** · 分级通知与全屏警报 |
 | <img src="screenshots/eew-chain.png" width="320" alt="EEW 链条"> | <img src="screenshots/thresholds.png" width="320" alt="预警阈值"> |
+| **自定义数据源** · 字段映射样例提示 | **地震信息来源** · Wolfx / WHEWS 标注 |
+| <img src="screenshots/custom-source-hint.png" width="320" alt="自定义数据源字段映射样例提示"> | <img src="screenshots/quake-api-source.png" width="320" alt="地震信息来源标注"> |
 
 ## 下载与安装
 
@@ -48,11 +50,13 @@ OriousQuake 对个人用户免费提供，可在自有设备上安装并用于�
 - 升级：同一签名密钥的旧版本可直接覆盖安装，数据保留
 - 本软件不内置自动更新，请回到本仓库 Releases 获取新版本
 
-## 版本 1.26.70
+## 版本 1.26.75
 
-- 自定义数据源编辑器的全部 6 个输入框均补充提示文案
-- 聚焦输入框后的提示文字改为浅色显示，不再与真实输入内容混淆
-- 地址、JSON 数组路径、报文键路径等既有提示同步统一为浅色样式
+- 自定义数据源字段映射输入框改为每个字段的专属路径样例提示（如事件 ID `如 id`、地点 `如 data.placeName`），聚焦后以浅色占位显示
+- 地震信息卡片显示实际 API 来源徽章（`Wolfx` / `WHEWS` / `Wolfx + WHEWS`），位于来源机构徽章正上方并右对齐
+- 预警阈值适配缺失数据：已启用条件缺少对应数据时按不满足处理，未启用条件不参与判定
+- 自定义模拟发报（调试版）来源补全为全部 EEW 与地震信息来源
+- 自定义数据源输入框提示聚焦后淡化显示，不再与真实输入混淆
 
 完整版本记录见 [Releases](https://github.com/OfkoloBai/OriousQuake/releases)。
 
