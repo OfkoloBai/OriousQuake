@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="icon.png" width="112" alt="OriousQuake 图标">
+
 # OriousQuake
 
 地震预警与地震速报客户端（Android）
@@ -15,7 +17,7 @@ OriousQuake 是一款 Android 平台的地震预警与地震速报客户端，�
 主要功能：
 
 - 实时地震预警（EEW）接收、通知与全屏预警
-- 我的位置与地震波到达倒计时（按震中距、震源深度和 JMA2001 走时表估算 P / S 波到达时间）
+- 我的位置与地震波到达倒计时（按震中距、震源深度和 JMA2001 / AK135 走时表估算 P / S 波到达时间）
 - 地震信息列表、按来源筛选、按时间/震级/烈度排序与本地搜索
 - EEW 履历与事件链条记录
 - 首页监测状态与各数据源健康状态
@@ -30,12 +32,8 @@ OriousQuake 对个人用户免费提供，可在自有设备上安装并用于�
 | 首页 · 监测状态与最近地震 | 地震信息 · 多来源筛选与排序 |
 | --- | --- |
 | <img src="screenshots/home.png" width="320" alt="首页"> | <img src="screenshots/earthquakes.png" width="320" alt="地震信息"> |
-| **筛选** · 震级/烈度范围与起止时间 | **EEW 履历** · 预警记录与接收时间 |
-| <img src="screenshots/filter.png" width="320" alt="筛选"> | <img src="screenshots/eew-history.png" width="320" alt="EEW 履历"> |
-| **EEW 链条** · 多报事件与报告详情 | **预警阈值** · 分级通知与全屏警报 |
-| <img src="screenshots/eew-chain.png" width="320" alt="EEW 链条"> | <img src="screenshots/thresholds.png" width="320" alt="预警阈值"> |
-| **自定义数据源** · 字段映射样例提示 | **地震信息来源** · Wolfx / WHEWS 标注 |
-| <img src="screenshots/custom-source-hint.png" width="320" alt="自定义数据源字段映射样例提示"> | <img src="screenshots/quake-api-source.png" width="320" alt="地震信息来源标注"> |
+| **EEW 履历** · 预警记录与接收时间 | **预警阈值** · 分级通知与全屏警报 |
+| <img src="screenshots/eew-history.png" width="320" alt="EEW 履历"> | <img src="screenshots/thresholds.png" width="320" alt="预警阈值"> |
 
 ## 下载与安装
 
