@@ -1,0 +1,75 @@
+<div align="center">
+
+<img src="icon.png" width="112" alt="OriousQuake アイコン">
+
+# OriousQuake
+
+地震警報（EEW）・地震速報クライアント（Android）
+
+対応言語：[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md)
+
+<p>
+  <a href="https://kotlinlang.org/"><img src="https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.0.21"></a>
+  <a href="https://developer.android.com/"><img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+"></a>
+  <a href="https://developer.android.com/jetpack/compose"><img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose Material 3"></a>
+  <a href="https://square.github.io/okhttp/"><img src="https://img.shields.io/badge/OkHttp-4.12.0-00897B" alt="OkHttp 4.12.0"></a>
+</p>
+
+[最新バージョンをダウンロード](https://github.com/OfkoloBai/OriousQuake/releases/latest) · [ライセンス](LICENSE)
+
+</div>
+
+## 概要
+
+OriousQuake は Android 向けの地震警報（EEW）・地震速報クライアントです。[Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview)、[USGS](https://earthquake.usgs.gov/) などの公開データソースを集約し、リアルタイムの EEW 地震警報と地震情報の一覧を提供します。
+
+主な機能：
+
+- リアルタイム地震警報（EEW）の受信、通知、全画面警報
+- 現在地と地震波到達までのカウントダウン（震央距離・震源深度・JMA2001 / AK135 走時表から P 波 / S 波の到達時刻を推定）
+- 地震情報一覧、データソースによる絞り込み、時刻／マグニチュード／震度による並び替え、ローカル検索
+- EEW 履歴とイベントチェーンの記録
+- ホーム画面の監視状態と各データソースのヘルス状態
+- 通知音、振動、おやすみモード、警報しきい値の設定
+- カスタムデータソース、端末内アーカイブ、エクスポート
+- 簡体字中国語、English、日本語、繁体字中国語の UI
+
+OriousQuake は個人ユーザーに無償で提供されます。ご自身の端末にインストールし、個人的・非商業目的でご利用いただけます。本リポジトリでは正式版のインストールパッケージと更新情報を公開しています。
+
+## スクリーンショット
+
+| ホーム · 監視状態と最近の地震 | 地震情報 · 複数ソースの絞り込みと並び替え |
+| --- | --- |
+| <img src="screenshots/home.png" width="320" alt="ホーム"> | <img src="screenshots/earthquakes.png" width="320" alt="地震情報"> |
+| **EEW 履歴** · 警報記録と受信時刻 | **警報しきい値** · 段階通知と全画面警報 |
+| <img src="screenshots/eew-history.png" width="320" alt="EEW 履歴"> | <img src="screenshots/thresholds.png" width="320" alt="警報しきい値"> |
+
+## ダウンロードとインストール
+
+最新バージョンは [Releases](https://github.com/OfkoloBai/OriousQuake/releases/latest) をご覧ください：
+
+| ファイル | 説明 |
+| --- | --- |
+| `OriousQuake-x.y.z-release.apk` | 正式版インストールパッケージ。直接インストールできます |
+| `OriousQuake-x.y.z-release.zip` | 配布パッケージ：APK + `LICENSE` + インストールガイド |
+
+- 対応環境：Android 8.0 以降（minSdk 26、targetSdk 35）
+- インストール方法：ブラウザまたはファイルマネージャーで「提供元不明のアプリ」のインストールを許可し、APK を開いてインストールします
+- アップグレード：同じ署名鍵の旧バージョンに上書きインストールでき、データは保持されます
+- 本アプリは自動更新を内蔵していません。新しいバージョンは本リポジトリの Releases から取得してください
+
+更新履歴の詳細は [Releases](https://github.com/OfkoloBai/OriousQuake/releases) をご覧ください。
+
+## ライセンス
+
+OriousQuake の著作権は Orious Studio に帰属し、個人ユーザーには無償で提供されます。ご自身の端末にインストールし、個人的・非商業目的でご利用いただけます。ダウンロードしてご利用ください。
+
+完全な条項は [LICENSE](LICENSE) をご覧いただくか、アプリ内の「設定 > このアプリについて > ライセンス」からオフラインで確認できます。商用その他の用途は本ライセンスに従ってください。サードパーティのオープンソースコンポーネントはそれぞれのライセンスに従い、「設定 > このアプリについて > オープンソースライセンス」で確認できます。
+
+## データソース
+
+地震警報・速報情報は [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview)、[USGS](https://earthquake.usgs.gov/) により提供されています。情報は参考用であり、公式発表ではありません。必ず公式の警報情報と避難の指示に従ってください。
+
+---
+
+Orious Studio

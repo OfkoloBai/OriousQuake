@@ -1,0 +1,75 @@
+<div align="center">
+
+<img src="icon.png" width="112" alt="OriousQuake 圖示">
+
+# OriousQuake
+
+地震預警與地震速報用戶端（Android）
+
+支援語言：[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md)
+
+<p>
+  <a href="https://kotlinlang.org/"><img src="https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.0.21"></a>
+  <a href="https://developer.android.com/"><img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+"></a>
+  <a href="https://developer.android.com/jetpack/compose"><img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose Material 3"></a>
+  <a href="https://square.github.io/okhttp/"><img src="https://img.shields.io/badge/OkHttp-4.12.0-00897B" alt="OkHttp 4.12.0"></a>
+</p>
+
+[下載最新版本](https://github.com/OfkoloBai/OriousQuake/releases/latest) · [許可協議](LICENSE)
+
+</div>
+
+## 關於
+
+OriousQuake 是一款 Android 平台的地震預警與地震速報用戶端，整合 [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview)、[USGS](https://earthquake.usgs.gov/) 等公開資料來源，提供即時 EEW 地震預警與地震資訊列表。
+
+主要功能：
+
+- 即時地震預警（EEW）接收、通知與全螢幕預警
+- 我的位置與地震波抵達倒數（依震央距、震源深度與 JMA2001 / AK135 走時表估算 P / S 波抵達時間）
+- 地震資訊列表、依來源篩選、依時間／規模／震度排序與本機搜尋
+- EEW 履歷與事件鏈條紀錄
+- 首頁監測狀態與各資料來源健康狀態
+- 提示音、震動、勿擾與預警閾值設定
+- 自訂資料來源、本機封存與匯出
+- 简体中文、English、日本語、繁體中文介面
+
+OriousQuake 對個人使用者免費提供，可在自有裝置上安裝並用於個人、非商業用途；本儲存庫用於發布正式版安裝包與更新說明。
+
+## 螢幕截圖
+
+| 首頁 · 監測狀態與最近地震 | 地震資訊 · 多來源篩選與排序 |
+| --- | --- |
+| <img src="screenshots/home.png" width="320" alt="首頁"> | <img src="screenshots/earthquakes.png" width="320" alt="地震資訊"> |
+| **EEW 履歷** · 預警紀錄與接收時間 | **預警閾值** · 分級通知與全螢幕警報 |
+| <img src="screenshots/eew-history.png" width="320" alt="EEW 履歷"> | <img src="screenshots/thresholds.png" width="320" alt="預警閾值"> |
+
+## 下載與安裝
+
+最新版本見 [Releases](https://github.com/OfkoloBai/OriousQuake/releases/latest)：
+
+| 檔案 | 說明 |
+| --- | --- |
+| `OriousQuake-x.y.z-release.apk` | 正式版安裝包，直接安裝 |
+| `OriousQuake-x.y.z-release.zip` | 網路發布包：APK + `LICENSE` + 安裝說明 |
+
+- 系統需求：Android 8.0 以上（minSdk 26，targetSdk 35）
+- 安裝方式：允許瀏覽器或檔案管理員的「安裝未知來源應用程式」權限後開啟 APK 安裝
+- 升級：相同簽章金鑰的舊版本可直接覆寫安裝，資料保留
+- 本軟體不內建自動更新，請回到本儲存庫 Releases 取得新版本
+
+完整更新紀錄見 [Releases](https://github.com/OfkoloBai/OriousQuake/releases)。
+
+## 許可協議
+
+OriousQuake 的著作權歸 Orious Studio 所有，對個人使用者免費：可在自有裝置上安裝並用於個人、非商業用途，歡迎下載使用。
+
+完整條款見 [LICENSE](LICENSE)，也可在應用程式內「設定 > 關於 > 許可協議」離線查看。商用或其他用途請以該協議為準；第三方開源元件遵循各自許可證，可在「設定 > 關於 > 開源許可」瞭解。
+
+## 資料來源
+
+地震預警與速報資訊由 [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview) 與 [USGS](https://earthquake.usgs.gov/) 提供，僅供資訊參考，不代表官方發布；請始終以官方發布的預警資訊與避險指引為準。
+
+---
+
+Orious Studio

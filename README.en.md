@@ -1,0 +1,75 @@
+<div align="center">
+
+<img src="icon.png" width="112" alt="OriousQuake icon">
+
+# OriousQuake
+
+Earthquake Early Warning and Rapid Earthquake Information Client for Android
+
+Languages: [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md)
+
+<p>
+  <a href="https://kotlinlang.org/"><img src="https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.0.21"></a>
+  <a href="https://developer.android.com/"><img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+"></a>
+  <a href="https://developer.android.com/jetpack/compose"><img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose Material 3"></a>
+  <a href="https://square.github.io/okhttp/"><img src="https://img.shields.io/badge/OkHttp-4.12.0-00897B" alt="OkHttp 4.12.0"></a>
+</p>
+
+[Download the latest release](https://github.com/OfkoloBai/OriousQuake/releases/latest) · [License](LICENSE)
+
+</div>
+
+## About
+
+OriousQuake is an Android client for earthquake early warnings (EEW) and rapid earthquake reports. It aggregates public data sources such as [Wolfx Open API](https://wolfx.jp/zh/docs/open-api), [WHEWS](https://api.beecld.com/docs#overview), and [USGS](https://earthquake.usgs.gov/), providing real-time EEW alerts and earthquake information lists.
+
+Features:
+
+- Real-time Earthquake Early Warning (EEW) reception, notifications, and full-screen alerts
+- My location and earthquake wave arrival countdown (estimates P/S wave arrival times from epicentral distance, focal depth, and the JMA2001 / AK135 travel-time tables)
+- Earthquake list with source filtering, sorting by time, magnitude, or intensity, and local search
+- EEW history and event chain records
+- Monitoring status and data source health on the home screen
+- Alert sounds, vibration, Do Not Disturb, and warning thresholds
+- Custom data sources, local archive, and export
+- Interface in Simplified Chinese, English, Japanese, and Traditional Chinese
+
+OriousQuake is free for personal use: you may install it on your own devices and use it for personal, non-commercial purposes. This repository publishes official release builds and release notes.
+
+## Screenshots
+
+| Home · Monitoring status and recent earthquakes | Earthquakes · Multi-source filtering and sorting |
+| --- | --- |
+| <img src="screenshots/home.png" width="320" alt="Home"> | <img src="screenshots/earthquakes.png" width="320" alt="Earthquakes"> |
+| **EEW history** · Alert records and reception times | **Warning thresholds** · Tiered notifications and full-screen alerts |
+| <img src="screenshots/eew-history.png" width="320" alt="EEW history"> | <img src="screenshots/thresholds.png" width="320" alt="Warning thresholds"> |
+
+## Download and Installation
+
+See [Releases](https://github.com/OfkoloBai/OriousQuake/releases/latest) for the latest version:
+
+| File | Description |
+| --- | --- |
+| `OriousQuake-x.y.z-release.apk` | Official APK, ready to install |
+| `OriousQuake-x.y.z-release.zip` | Release package: APK + `LICENSE` + installation notes |
+
+- Requirements: Android 8.0 or later (minSdk 26, targetSdk 35)
+- Installation: allow "Install unknown apps" for your browser or file manager, then open the APK to install
+- Upgrading: builds signed with the same key can be installed over older versions with data preserved
+- OriousQuake does not include automatic updates; check this repository's Releases for new versions
+
+For the full changelog, see [Releases](https://github.com/OfkoloBai/OriousQuake/releases).
+
+## License
+
+OriousQuake is copyrighted by Orious Studio and offered free of charge to individual users: you may install it on your own devices and use it for personal, non-commercial purposes. You are welcome to download and use it.
+
+The full terms are in [LICENSE](LICENSE) and can also be read offline in the app under Settings > About > License. Commercial or other uses are governed by that license; third-party open-source components follow their respective licenses, which are available under Settings > About > Open-source licenses.
+
+## Data Sources
+
+Earthquake early warning and rapid report information is provided by [Wolfx Open API](https://wolfx.jp/zh/docs/open-api), [WHEWS](https://api.beecld.com/docs#overview), and [USGS](https://earthquake.usgs.gov/). It is for reference only and does not represent official releases; always follow official warning information and safety guidance.
+
+---
+
+Orious Studio
