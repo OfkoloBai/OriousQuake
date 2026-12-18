@@ -28,7 +28,7 @@ Features:
 - Real-time Earthquake Early Warning (EEW) reception, notifications, and full-screen alerts
 - My location and earthquake wave arrival countdown (estimates P/S wave arrival times from epicentral distance, focal depth, and the JMA2001 / AK135 travel-time tables)
 - Earthquake list with source filtering, sorting by time, magnitude, or intensity, and local search; long place names scroll horizontally to show the full text
-- GQ is shown as the institution/source name while Pancakes is used only as the data-source/API name; Pancakes API GQ is used for both EEW alerts and the recent-earthquake list, with a minimum-magnitude receive threshold; GQ intensity uses MMI first and falls back to maxPGA estimation when missing; EEW history and event details show GQ quality, locating stations, and location error
+- GQ is shown as the institution/source name while Pancakes is used only as the data-source/API name; Pancakes API GQ is used for both EEW alerts and the recent-earthquake list, with a minimum-magnitude receive threshold; GQ intensity uses MMI first and falls back to maxPGA estimation when missing; EEW history and event details show GQ quality, locating stations, and location error; duplicate GQ entries for the same earthquake published under different event IDs are merged by origin time, place/epicentral distance, and magnitude
 - EEW history and event chain records
 - Monitoring status and data source health on the home screen
 - Alert sounds, vibration, Do Not Disturb, and warning thresholds
