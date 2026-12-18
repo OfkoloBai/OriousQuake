@@ -21,7 +21,7 @@ Languages: [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [Engl
 
 ## About
 
-OriousQuake is an Android client for earthquake early warnings (EEW) and rapid earthquake reports. It aggregates public data sources such as [Wolfx Open API](https://wolfx.jp/zh/docs/open-api), [WHEWS](https://api.beecld.com/docs#overview), and [USGS](https://earthquake.usgs.gov/), providing real-time EEW alerts and earthquake information lists.
+OriousQuake is an Android client for earthquake early warnings (EEW) and rapid earthquake reports. It aggregates public data sources such as [Wolfx Open API](https://wolfx.jp/zh/docs/open-api), [WHEWS](https://api.beecld.com/docs#overview), and [USGS](https://earthquake.usgs.gov/),  real-time EEW alerts and earthquake information lists.
 
 Features:
 
@@ -68,7 +68,7 @@ The full terms are in [LICENSE](LICENSE) and can also be read offline in the app
 
 ## Data Sources
 
-Earthquake early warning and rapid report information is provided by [Wolfx Open API](https://wolfx.jp/zh/docs/open-api), [WHEWS](https://api.beecld.com/docs#overview), and [USGS](https://earthquake.usgs.gov/). It is for reference only and does not represent official releases; always follow official warning information and safety guidance.
+Earthquake early warning and rapid report information is provided by [Wolfx Open API](https://wolfx.jp/zh/docs/open-api), [WHEWS](https://api.beecld.com/docs#overview), and [USGS](https://earthquake.usgs.gov/), and  for reference only and does not represent official releases; always follow official warning information and safety guidance.
 
 ---
 
