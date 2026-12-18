@@ -21,7 +21,7 @@
 
 ## 關於
 
-OriousQuake 是一款 Android 平台的地震預警與地震速報用戶端，整合 [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview)、[USGS](https://earthquake.usgs.gov/) 等公開資料來源，提供即時 EEW 地震預警與地震資訊列表。
+OriousQuake 是一款 Android 平台的地震預警與地震速報用戶端，整合 [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview)、[USGS](https://earthquake.usgs.gov/)、，提供即時 EEW 地震預警與地震資訊列表。
 
 主要功能：
 
@@ -68,7 +68,7 @@ OriousQuake 的著作權歸 Orious Studio 所有，對個人使用者免費：�
 
 ## 資料來源
 
-地震預警與速報資訊由 [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview) 與 [USGS](https://earthquake.usgs.gov/) 提供，僅供資訊參考，不代表官方發布；請始終以官方發布的預警資訊與避險指引為準。
+地震預警與速報資訊由 [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview) [USGS](https://earthquake.usgs.gov/) 與 ，僅供資訊參考，不代表官方發布；請始終以官方發布的預警資訊與避險指引為準。
 
 ---
 
