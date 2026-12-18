@@ -21,13 +21,14 @@ Languages: [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [Engl
 
 ## About
 
-OriousQuake is an Android client for earthquake early warnings (EEW) and rapid earthquake reports. It aggregates public data sources such as [Wolfx Open API](https://wolfx.jp/zh/docs/open-api), [WHEWS](https://api.beecld.com/docs#overview), and [USGS](https://earthquake.usgs.gov/),  real-time EEW alerts and earthquake information lists.
+OriousQuake is an Android client for earthquake early warnings (EEW) and rapid earthquake reports. It aggregates public data sources such as [Wolfx Open API](https://wolfx.jp/zh/docs/open-api), [WHEWS](https://api.beecld.com/docs#overview), [USGS](https://earthquake.usgs.gov/), and [Pancakes API GQ](https://wiki.aloys23.link/wiki/PancakesAPI/gq), providing real-time EEW alerts and earthquake information lists.
 
 Features:
 
 - Real-time Earthquake Early Warning (EEW) reception, notifications, and full-screen alerts
 - My location and earthquake wave arrival countdown (estimates P/S wave arrival times from epicentral distance, focal depth, and the JMA2001 / AK135 travel-time tables)
-- Earthquake list with source filtering, sorting by time, magnitude, or intensity, and local search
+- Earthquake list with source filtering, sorting by time, magnitude, or intensity, and local search; long place names scroll horizontally to show the full text
+- GQ data source with its own minimum-magnitude receive threshold; event details show GQ quality, locating stations, and location error
 - EEW history and event chain records
 - Monitoring status and data source health on the home screen
 - Alert sounds, vibration, Do Not Disturb, and warning thresholds
@@ -68,7 +69,7 @@ The full terms are in [LICENSE](LICENSE) and can also be read offline in the app
 
 ## Data Sources
 
-Earthquake early warning and rapid report information is provided by [Wolfx Open API](https://wolfx.jp/zh/docs/open-api), [WHEWS](https://api.beecld.com/docs#overview), and [USGS](https://earthquake.usgs.gov/), and  for reference only and does not represent official releases; always follow official warning information and safety guidance.
+Earthquake early warning and rapid report information is provided by [Wolfx Open API](https://wolfx.jp/zh/docs/open-api), [WHEWS](https://api.beecld.com/docs#overview), [USGS](https://earthquake.usgs.gov/) via WHEWS, and [Pancakes API GQ](https://wiki.aloys23.link/wiki/PancakesAPI/gq), and is for reference only and does not represent official releases; always follow official warning information and safety guidance.
 
 ---
 

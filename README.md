@@ -21,13 +21,14 @@
 
 ## 关于
 
-OriousQuake 是一款 Android 平台的地震预警与地震速报客户端，聚合 [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview)、[USGS](https://earthquake.usgs.gov/)、，提供实时 EEW 地震预警与地震信息列表。
+OriousQuake 是一款 Android 平台的地震预警与地震速报客户端，聚合 [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview)、[USGS](https://earthquake.usgs.gov/) 与 [Pancakes API GQ](https://wiki.aloys23.link/wiki/PancakesAPI/gq) 等公开数据源，提供实时 EEW 地震预警与地震信息列表。
 
 主要功能：
 
 - 实时地震预警（EEW）接收、通知与全屏预警
 - 我的位置与地震波到达倒计时（按震中距、震源深度和 JMA2001 / AK135 走时表估算 P / S 波到达时间）
-- 地震信息列表、按来源筛选、按时间/震级/烈度排序与本地搜索
+- 地震信息列表、按来源筛选、按时间/震级/烈度排序与本地搜索；长地名自动左右滚动显示完整内容
+- GQ 数据源独立最小震级接收阈值，事件详情显示 GQ 质量、定位台站与定位误差
 - EEW 履历与事件链条记录
 - 首页监测状态与各数据源健康状态
 - 提示音、震动、免打扰与预警阈值设置
@@ -68,7 +69,7 @@ OriousQuake 的著作权归 Orious Studio 所有，对个人用户免费：可�
 
 ## 数据来源
 
-地震预警与速报信息由 [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview) [USGS](https://earthquake.usgs.gov/) 与 ，仅作信息参考，不代表官方发布；请始终以官方发布的预警信息与避险指引为准。
+地震预警与速报信息由 [Wolfx Open API](https://wolfx.jp/zh/docs/open-api)、[WHEWS](https://api.beecld.com/docs#overview)、经 WHEWS 获取的 [USGS](https://earthquake.usgs.gov/) 与 [Pancakes API GQ](https://wiki.aloys23.link/wiki/PancakesAPI/gq) 提供，仅作信息参考，不代表官方发布；请始终以官方发布的预警信息与避险指引为准。
 
 ---
 
