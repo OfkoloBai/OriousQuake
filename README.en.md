@@ -30,7 +30,7 @@ Features:
 - Earthquake list with source filtering, sorting by time, magnitude, or intensity, and local search; long place names scroll horizontally to show the full text
 - GQ is shown as the institution/source name while Pancakes is used only as the data-source/API name; Pancakes API GQ is used for both EEW alerts and the recent-earthquake list, with a minimum-magnitude receive threshold; GQ intensity uses MMI first and falls back to maxPGA estimation when missing; EEW history and event details show GQ quality, locating stations, and location error; duplicate GQ entries for the same earthquake published under different event IDs are merged by origin time, place/epicentral distance, and magnitude, and event-detail chains aggregate all EEW reports and notifications across the canonical and alias event IDs of the same earthquake; in the earthquake-detail EEW chain, each entry places the institution badge at the top-right corner beside the epicenter title, with magnitude, depth, and intensity chips on their own row below; on home recent-earthquake cards and earthquake info cards the institution badge is at the top-right and the data-source label at the bottom-right, and earthquake info cards place depth and intensity chips right below the place name
 - GQ (Pancakes) connection stability: separate WebSocket and HTTP clients, a 20-second handshake timeout, 2–60 second exponential backoff, and at most 10 handshakes per 60 seconds; network loss closes the old connection immediately and waits for the network, then reconnects as soon as it returns; changing the minimum magnitude refreshes the list without rebuilding the WebSocket
-- EEW history and event chain records
+- EEW history and event chain records; the delete confirmation dialog follows the app's light/dark theme (including pure black mode) and custom accent colors
 - Monitoring status and data source health on the home screen (a live WebSocket with heartbeat is healthy and is not marked degraded just because no business messages arrive for a while); tap the monitoring card to open a Data Source Connection Details sheet with each source's connection mode, real-time status, last activity, last error, enabled channels, and minimum-magnitude thresholds; when expanded upward, the monitor, earthquake, and EEW detail sheets keep a status-bar safe inset plus an 8dp gap at the top instead of touching the screen edge
 - Alert sounds, vibration, Do Not Disturb, and warning thresholds; each EEW source independently configures its three alert tiers and its own "all conditions (AND) / any condition (OR)" mode; each source's threshold settings only show and save criteria the source actually provides (CENC and similar CSIS sources: magnitude + CSIS intensity; JMA/CWA: magnitude + JMA shindo; FJ/ShakeAlert/Early-est: magnitude only), and unsupported legacy criteria are cleared on upgrade, with legacy global thresholds migrated as each source's initial settings
 - Custom data sources, local archive, and export
@@ -50,6 +50,8 @@ OriousQuake is free for personal use: you may install it on your own devices and
 | <img src="screenshots/logs.png" width="320" alt="Debug logs"> | <img src="screenshots/monitor-details.png" width="320" alt="Monitor details sheet"> |
 | **Earthquake details sheet** · Top safe gap |  |
 | <img src="screenshots/quake-details.png" width="320" alt="Earthquake details sheet"> |  |
+| **EEW history delete dialog** · Dark theme |  |
+| <img src="screenshots/delete-dialog.png" width="320" alt="EEW history delete dialog"> |  |
 
 ## Download and Installation
 
