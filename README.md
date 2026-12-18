@@ -34,6 +34,7 @@ OriousQuake 是一款 Android 平台的地震预警与地震速报客户端，�
 - 首页监测状态与各数据源健康状态；点击首页监测卡片可打开“数据源连接详情”底部弹层，查看各数据源连接方式、实时连接、最近通信、最近错误、已启用通道与最小震级阈值
 - 提示音、震动、免打扰与预警阈值设置
 - 自定义数据源、本机归档与导出
+- 调试日志：结构化展示时间、级别、模块、正文与异常堆栈，支持按级别筛选、导出 TXT 与清空；统一中文日志措辞，主动停止/切换数据源等预期关闭不再记为警告或错误
 - 简体中文、English、日本語、繁體中文界面
 
 OriousQuake 对个人用户免费提供，可在自有设备上安装并用于个人、非商业用途；本仓库用于发布正式版安装包与更新说明。
@@ -45,6 +46,8 @@ OriousQuake 对个人用户免费提供，可在自有设备上安装并用于�
 | <img src="screenshots/home.png" width="320" alt="首页"> | <img src="screenshots/earthquakes.png" width="320" alt="地震信息"> |
 | **EEW 履历** · 预警记录与接收时间 | **预警阈值** · 分级通知与全屏警报 |
 | <img src="screenshots/eew-history.png" width="320" alt="EEW 履历"> | <img src="screenshots/thresholds.png" width="320" alt="预警阈值"> |
+| **调试日志** · 结构化日志与级别筛选 |  |
+| <img src="screenshots/logs.png" width="320" alt="调试日志"> |  |
 
 ## 下载与安装
 

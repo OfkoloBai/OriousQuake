@@ -34,6 +34,7 @@ Features:
 - Monitoring status and data source health on the home screen; tap the monitoring card to open a Data Source Connection Details sheet with each source's connection mode, real-time status, last activity, last error, enabled channels, and minimum-magnitude thresholds
 - Alert sounds, vibration, Do Not Disturb, and warning thresholds
 - Custom data sources, local archive, and export
+- Debug logs: structured entries showing time, level, component, message, and stack details, with level filtering, TXT export, and clear; unified Chinese log wording, and expected shutdowns such as stopping monitoring or switching sources are no longer logged as warnings or errors
 - Interface in Simplified Chinese, English, Japanese, and Traditional Chinese
 
 OriousQuake is free for personal use: you may install it on your own devices and use it for personal, non-commercial purposes. This repository publishes official release builds and release notes.
@@ -45,6 +46,8 @@ OriousQuake is free for personal use: you may install it on your own devices and
 | <img src="screenshots/home.png" width="320" alt="Home"> | <img src="screenshots/earthquakes.png" width="320" alt="Earthquakes"> |
 | **EEW history** · Alert records and reception times | **Warning thresholds** · Tiered notifications and full-screen alerts |
 | <img src="screenshots/eew-history.png" width="320" alt="EEW history"> | <img src="screenshots/thresholds.png" width="320" alt="Warning thresholds"> |
+| **Debug logs** · Structured entries and level filters |  |
+| <img src="screenshots/logs.png" width="320" alt="Debug logs"> |  |
 
 ## Download and Installation
 
