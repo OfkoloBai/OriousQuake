@@ -47,21 +47,17 @@ OriousQuake is free for personal use: you may install it on your own devices and
 
 ## Screenshots
 
-| Home · Monitoring status and latest EEW | Earthquakes · Multi-source filters, sorting and map entry |
+| Home · monitoring status and live EEW card | Earthquakes · multi-source filters, sorting, and map entry |
 | --- | --- |
 | <img src="screenshots/home.png" width="320" alt="Home"> | <img src="screenshots/earthquakes.png" width="320" alt="Earthquakes"> |
-| **EEW history** · Reports and reception times | **Home alert carousel** · Multiple EEWs with epicenter maps |
-| <img src="screenshots/eew-history.png" width="320" alt="EEW history"> | <img src="screenshots/eew-carousel.png" width="320" alt="Home alert carousel"> |
-| **EEW notification** · Expand to view the epicenter map | **Earthquake information notification** · Expand to view the epicenter map |
-| <img src="screenshots/eew-notification-map.png" width="320" alt="EEW notification map"> | <img src="screenshots/history-notification-map.png" width="320" alt="Earthquake information notification map"> |
-| **Home EEW card** · Draggable, pinch-zoomable epicenter map | **EEW history detail** · Epicenter map and report information |
-| <img src="screenshots/home-eew-map.png" width="320" alt="Home EEW epicenter map"> | <img src="screenshots/eew-detail.png" width="320" alt="EEW history detail"> |
-| **Earthquake distribution map** · Full-screen map with colored epicenter dots | **Appearance settings** · Independent default zoom for every map type |
-| <img src="screenshots/quake-map.png" width="320" alt="Earthquake distribution map"> | <img src="screenshots/map-zoom-settings.png" width="320" alt="Default epicenter map zoom settings"> |
-| **JMA earthquake details** · Intensity and detailed bulletins | **Earthquake details** · Aggregated multi-source reports |
-| <img src="screenshots/jma-detail.png" width="320" alt="JMA earthquake details"> | <img src="screenshots/quake-reports.png" width="320" alt="Earthquake details historical reports"> |
-| **CENC intensity report** · Contour map and station intensity distribution | **About · color book** · Legend colors and tick labels |
-| <img src="screenshots/cenc-contours.png" width="320" alt="CENC intensity contour map"> | <img src="screenshots/color-book.png" width="320" alt="Color book"> |
+| **EEW history** · multi-report records and reception times | **EEW history detail** · report chain, details, and epicenter map |
+| <img src="screenshots/eew-history.png" width="320" alt="EEW history"> | <img src="screenshots/eew-detail.png" width="320" alt="EEW history detail"> |
+| **EEW notification** · expanded epicenter map | **Earthquake detail** · parameters, epicenter map, and event-chain entry |
+| <img src="screenshots/eew-notification-map.png" width="320" alt="EEW notification map"> | <img src="screenshots/quake-detail.png" width="320" alt="Earthquake detail"> |
+| **Earthquake page map** · full-screen map with colored epicenter dots | **Appearance settings** · independent default zoom for each map type |
+| <img src="screenshots/quake-map.png" width="320" alt="Earthquake page map"> | <img src="screenshots/map-zoom-settings.png" width="320" alt="Default epicenter map zoom settings"> |
+| **JMA earthquake detail** · shindo, map, and detailed messages | **About · color-book swatches** · legend colors and ticks |
+| <img src="screenshots/jma-detail.png" width="320" alt="JMA earthquake detail"> | <img src="screenshots/color-book.png" width="320" alt="Color book"> |
 
 ## Download and Installation
 

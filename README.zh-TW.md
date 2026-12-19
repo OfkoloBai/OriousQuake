@@ -47,21 +47,17 @@ OriousQuake 對個人使用者免費提供，可在自有裝置上安裝並用�
 
 ## 螢幕截圖
 
-| 首頁 · 監測狀態與最新地震預警 | 地震資訊 · 多來源篩選、排序與地圖入口 |
+| 首頁 · 監測狀態與即時 EEW 卡片 | 地震資訊 · 多來源篩選、排序與地圖入口 |
 | --- | --- |
 | <img src="screenshots/home.png" width="320" alt="首頁"> | <img src="screenshots/earthquakes.png" width="320" alt="地震資訊"> |
-| **EEW 履歷** · 多報紀錄與接收時間 | **首頁預警輪播** · 多條 EEW 切換與震央地圖 |
-| <img src="screenshots/eew-history.png" width="320" alt="EEW 履歷"> | <img src="screenshots/eew-carousel.png" width="320" alt="首頁預警輪播"> |
-| **EEW 通知** · 展開查看震央地圖 | **地震資訊通知** · 展開查看震央地圖 |
-| <img src="screenshots/eew-notification-map.png" width="320" alt="EEW 通知地圖"> | <img src="screenshots/history-notification-map.png" width="320" alt="地震資訊通知地圖"> |
-| **首頁 EEW 卡片** · 可拖曳、雙指縮放的震央地圖 | **EEW 履歷詳情** · 震央地圖與報告資訊 |
-| <img src="screenshots/home-eew-map.png" width="320" alt="首頁 EEW 震央地圖"> | <img src="screenshots/eew-detail.png" width="320" alt="EEW 履歷詳情"> |
+| **EEW 履歷** · 多報紀錄與接收時間 | **EEW 履歷詳情** · 多報鏈條、報告資訊與震央地圖 |
+| <img src="screenshots/eew-history.png" width="320" alt="EEW 履歷"> | <img src="screenshots/eew-detail.png" width="320" alt="EEW 履歷詳情"> |
+| **EEW 通知** · 展開查看震央地圖 | **地震詳情** · 參數、震央地圖與事件鏈條入口 |
+| <img src="screenshots/eew-notification-map.png" width="320" alt="EEW 通知地圖"> | <img src="screenshots/quake-detail.png" width="320" alt="地震詳情"> |
 | **地震頁分布圖** · 全螢幕地圖與彩色震央圓點 | **外觀設定** · 各類震央地圖預設縮放獨立調節 |
 | <img src="screenshots/quake-map.png" width="320" alt="地震頁分布圖"> | <img src="screenshots/map-zoom-settings.png" width="320" alt="震央地圖預設縮放設定"> |
-| **JMA 地震詳情** · 震度與詳細電文 | **地震詳情** · 多來源歷史報告聚合 |
-| <img src="screenshots/jma-detail.png" width="320" alt="JMA 地震詳情"> | <img src="screenshots/quake-reports.png" width="320" alt="地震詳情歷史報告"> |
-| **CENC 烈度速報** · 等值線地圖與測站烈度分布 | **關於 · 配色書色卡** · 圖例配色與刻度 |
-| <img src="screenshots/cenc-contours.png" width="320" alt="CENC 烈度等值線圖"> | <img src="screenshots/color-book.png" width="320" alt="配色書色卡"> |
+| **JMA 地震詳情** · 震度、地圖與詳細電文 | **關於 · 配色書色卡** · 圖例配色與刻度 |
+| <img src="screenshots/jma-detail.png" width="320" alt="JMA 地震詳情"> | <img src="screenshots/color-book.png" width="320" alt="配色書色卡"> |
 
 ## 下載與安裝
 

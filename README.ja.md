@@ -47,21 +47,17 @@ OriousQuake は個人ユーザーに無償で提供されます。ご自身の�
 
 ## スクリーンショット
 
-| ホーム · 監視状態と最新の EEW | 地震情報 · 複数ソースの絞り込み・並び替え・マップ入口 |
+| ホーム · 監視状態とリアルタイム EEW カード | 地震情報 · 複数ソースの絞り込み・並び替え・マップ入口 |
 | --- | --- |
 | <img src="screenshots/home.png" width="320" alt="ホーム"> | <img src="screenshots/earthquakes.png" width="320" alt="地震情報"> |
-| **EEW 履歴** · 複数報の記録と受信時刻 | **ホームの EEW カルーセル** · 複数警報の切り替えと震央マップ |
-| <img src="screenshots/eew-history.png" width="320" alt="EEW 履歴"> | <img src="screenshots/eew-carousel.png" width="320" alt="ホームの EEW カルーセル"> |
-| **EEW 通知** · 展開して震央マップを表示 | **地震情報通知** · 展開して震央マップを表示 |
-| <img src="screenshots/eew-notification-map.png" width="320" alt="EEW 通知マップ"> | <img src="screenshots/history-notification-map.png" width="320" alt="地震情報通知マップ"> |
-| **ホームの EEW カード** · ドラッグとピンチ操作に対応した震央マップ | **EEW 履歴詳細** · 震央マップと報告情報 |
-| <img src="screenshots/home-eew-map.png" width="320" alt="ホームの EEW 震央マップ"> | <img src="screenshots/eew-detail.png" width="320" alt="EEW 履歴詳細"> |
-| **地震ページの分布マップ** · 全画面マップと色分けされた震央ドット | **外観設定** · 地図の種類ごとに独立した既定ズーム |
-| <img src="screenshots/quake-map.png" width="320" alt="地震ページの分布マップ"> | <img src="screenshots/map-zoom-settings.png" width="320" alt="震央マップの既定ズーム設定"> |
-| **JMA 地震詳細** · 震度と各種電文 | **地震詳細** · 複数ソースの履歴報告を集約 |
-| <img src="screenshots/jma-detail.png" width="320" alt="JMA 地震詳細"> | <img src="screenshots/quake-reports.png" width="320" alt="地震詳細の履歴報告"> |
-| **CENC 震度速報** · 等値線マップと観測点の震度分布 | **情報 · 配色ブック** · 凡例の配色と目盛り |
-| <img src="screenshots/cenc-contours.png" width="320" alt="CENC 震度等値線マップ"> | <img src="screenshots/color-book.png" width="320" alt="配色ブック"> |
+| **EEW 履歴** · 複数報の記録と受信時刻 | **EEW 履歴詳細** · 複数報のチェーン、報の詳細、震央マップ |
+| <img src="screenshots/eew-history.png" width="320" alt="EEW 履歴"> | <img src="screenshots/eew-detail.png" width="320" alt="EEW 履歴詳細"> |
+| **EEW 通知** · 展開して震央マップを表示 | **地震詳細** · パラメータ、震央マップ、イベントチェーンへの入口 |
+| <img src="screenshots/eew-notification-map.png" width="320" alt="EEW 通知マップ"> | <img src="screenshots/quake-detail.png" width="320" alt="地震詳細"> |
+| **地震ページ分布地図** · 全画面マップと色分けされた震央 | **外観設定** · 地図の種類ごとに既定ズームを個別設定 |
+| <img src="screenshots/quake-map.png" width="320" alt="地震ページ分布地図"> | <img src="screenshots/map-zoom-settings.png" width="320" alt="震央マップの既定ズーム設定"> |
+| **JMA 地震詳細** · 震度、マップ、詳細電文 | **アプリ情報 · 配色ブック見本** · 凡例の配色と目盛り |
+| <img src="screenshots/jma-detail.png" width="320" alt="JMA 地震詳細"> | <img src="screenshots/color-book.png" width="320" alt="配色ブック"> |
 
 ## ダウンロードとインストール
 
