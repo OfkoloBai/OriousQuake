@@ -47,22 +47,21 @@ OriousQuake is free for personal use: you may install it on your own devices and
 
 ## Screenshots
 
-| Home · Monitoring status and recent earthquakes | Earthquakes · Multi-source filtering and sorting |
+| Home · Monitoring status and latest EEW | Earthquakes · Multi-source filters, sorting and map entry |
 | --- | --- |
 | <img src="screenshots/home.png" width="320" alt="Home"> | <img src="screenshots/earthquakes.png" width="320" alt="Earthquakes"> |
-| **EEW history** · Alert records and reception times | **Warning thresholds** · Tiered notifications and full-screen alerts |
-| <img src="screenshots/eew-history.png" width="320" alt="EEW history"> | <img src="screenshots/thresholds.png" width="320" alt="Warning thresholds"> |
-| **Debug logs** · Structured entries and level filters | **Monitor details sheet** · Top safe gap |
-| <img src="screenshots/logs.png" width="320" alt="Debug logs"> | <img src="screenshots/monitor-details.png" width="320" alt="Monitor details sheet"> |
-| **Earthquake details sheet** · Top safe gap |  |
-| <img src="screenshots/quake-details.png" width="320" alt="Earthquake details sheet"> |  |
-| **EEW history delete dialog** · Dark theme |  |
-| <img src="screenshots/delete-dialog.png" width="320" alt="EEW history delete dialog"> |  |
-| **Epicenter map** · Magnitude fill, depth outline | **EEW history filter** · Source, range, date-time |
-| <img src="screenshots/quake-map.png" width="320" alt="Epicenter map"> | <img src="screenshots/eew-filter.png" width="320" alt="EEW history filter"> |
-| **Online load** · Progress notification |  |
-| <img src="screenshots/online-pull.png" width="320" alt="Online load progress notification"> | <img src="screenshots/eew-multi-select-menu.png" width="320" alt="EEW history source multi-select dropdown"> |
-| <img src="screenshots/eew-multi-select.png" width="320" alt="EEW history multiple source filter result"> |  |
+| **EEW history** · Reports and reception times | **Home alert carousel** · Multiple EEWs with epicenter maps |
+| <img src="screenshots/eew-history.png" width="320" alt="EEW history"> | <img src="screenshots/eew-carousel.png" width="320" alt="Home alert carousel"> |
+| **EEW notification** · Expand to view the epicenter map | **Earthquake information notification** · Expand to view the epicenter map |
+| <img src="screenshots/eew-notification-map.png" width="320" alt="EEW notification map"> | <img src="screenshots/history-notification-map.png" width="320" alt="Earthquake information notification map"> |
+| **Home EEW card** · Draggable, pinch-zoomable epicenter map | **EEW history detail** · Epicenter map and report information |
+| <img src="screenshots/home-eew-map.png" width="320" alt="Home EEW epicenter map"> | <img src="screenshots/eew-detail.png" width="320" alt="EEW history detail"> |
+| **Earthquake distribution map** · Full-screen map with colored epicenter dots | **Appearance settings** · Independent default zoom for every map type |
+| <img src="screenshots/quake-map.png" width="320" alt="Earthquake distribution map"> | <img src="screenshots/map-zoom-settings.png" width="320" alt="Default epicenter map zoom settings"> |
+| **JMA earthquake details** · Intensity and detailed bulletins | **Earthquake details** · Aggregated multi-source reports |
+| <img src="screenshots/jma-detail.png" width="320" alt="JMA earthquake details"> | <img src="screenshots/quake-reports.png" width="320" alt="Earthquake details historical reports"> |
+| **CENC intensity report** · Contour map and station intensity distribution | **About · color book** · Legend colors and tick labels |
+| <img src="screenshots/cenc-contours.png" width="320" alt="CENC intensity contour map"> | <img src="screenshots/color-book.png" width="320" alt="Color book"> |
 
 ## Download and Installation
 

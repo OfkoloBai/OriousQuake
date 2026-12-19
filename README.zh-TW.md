@@ -47,22 +47,21 @@ OriousQuake 對個人使用者免費提供，可在自有裝置上安裝並用�
 
 ## 螢幕截圖
 
-| 首頁 · 監測狀態與最近地震 | 地震資訊 · 多來源篩選與排序 |
+| 首頁 · 監測狀態與最新地震預警 | 地震資訊 · 多來源篩選、排序與地圖入口 |
 | --- | --- |
 | <img src="screenshots/home.png" width="320" alt="首頁"> | <img src="screenshots/earthquakes.png" width="320" alt="地震資訊"> |
-| **EEW 履歷** · 預警紀錄與接收時間 | **預警閾值** · 分級通知與全螢幕警報 |
-| <img src="screenshots/eew-history.png" width="320" alt="EEW 履歷"> | <img src="screenshots/thresholds.png" width="320" alt="預警閾值"> |
-| **偵錯日誌** · 結構化日誌與等級篩選 | **監測詳情彈層** · 頂部安全間距 |
-| <img src="screenshots/logs.png" width="320" alt="偵錯日誌"> | <img src="screenshots/monitor-details.png" width="320" alt="監測詳情彈層"> |
-| **地震詳情彈層** · 頂部安全間距 |  |
-| <img src="screenshots/quake-details.png" width="320" alt="地震詳情彈層"> |  |
-| **EEW 履歷刪除彈窗** · 深色主題 |  |
-| <img src="screenshots/delete-dialog.png" width="320" alt="EEW 履歷刪除彈窗"> |  |
-| **震央地圖** · 震級填色與深度描邊 | **EEW 履歷篩選** · 來源、範圍與日期時間 |
-| <img src="screenshots/quake-map.png" width="320" alt="震央地圖"> | <img src="screenshots/eew-filter.png" width="320" alt="EEW 履歷篩選"> |
-| **線上載入** · 進度通知 |  |
-| <img src="screenshots/online-pull.png" width="320" alt="線上載入進度通知"> | <img src="screenshots/eew-multi-select-menu.png" width="320" alt="EEW 履歷來源下拉多選"> |
-| <img src="screenshots/eew-multi-select.png" width="320" alt="EEW 履歷多選來源篩選結果"> |  |
+| **EEW 履歷** · 多報紀錄與接收時間 | **首頁預警輪播** · 多條 EEW 切換與震央地圖 |
+| <img src="screenshots/eew-history.png" width="320" alt="EEW 履歷"> | <img src="screenshots/eew-carousel.png" width="320" alt="首頁預警輪播"> |
+| **EEW 通知** · 展開查看震央地圖 | **地震資訊通知** · 展開查看震央地圖 |
+| <img src="screenshots/eew-notification-map.png" width="320" alt="EEW 通知地圖"> | <img src="screenshots/history-notification-map.png" width="320" alt="地震資訊通知地圖"> |
+| **首頁 EEW 卡片** · 可拖曳、雙指縮放的震央地圖 | **EEW 履歷詳情** · 震央地圖與報告資訊 |
+| <img src="screenshots/home-eew-map.png" width="320" alt="首頁 EEW 震央地圖"> | <img src="screenshots/eew-detail.png" width="320" alt="EEW 履歷詳情"> |
+| **地震頁分布圖** · 全螢幕地圖與彩色震央圓點 | **外觀設定** · 各類震央地圖預設縮放獨立調節 |
+| <img src="screenshots/quake-map.png" width="320" alt="地震頁分布圖"> | <img src="screenshots/map-zoom-settings.png" width="320" alt="震央地圖預設縮放設定"> |
+| **JMA 地震詳情** · 震度與詳細電文 | **地震詳情** · 多來源歷史報告聚合 |
+| <img src="screenshots/jma-detail.png" width="320" alt="JMA 地震詳情"> | <img src="screenshots/quake-reports.png" width="320" alt="地震詳情歷史報告"> |
+| **CENC 烈度速報** · 等值線地圖與測站烈度分布 | **關於 · 配色書色卡** · 圖例配色與刻度 |
+| <img src="screenshots/cenc-contours.png" width="320" alt="CENC 烈度等值線圖"> | <img src="screenshots/color-book.png" width="320" alt="配色書色卡"> |
 
 ## 下載與安裝
 
