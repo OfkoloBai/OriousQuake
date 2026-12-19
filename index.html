@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>OriousQuake — 地震预警与地震速报客户端</title>
+<meta name="description" content="OriousQuake 是一款 Android 平台的地震预警与地震速报客户端。它聚合多个公开数据源，实时接收 EEW 地震预警，把震级、震中与地震波到达倒计时，第一时间送到你的屏幕上。">
+<meta name="theme-color" content="#07150f">
+<link rel="canonical" href="https://ofkolobai.github.io/OriousQuake/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OriousQuake">
+<meta property="og:title" content="OriousQuake — 地震预警与地震速报客户端">
+<meta property="og:description" content="与地震波赛跑，让预警先一步抵达。Android 地震预警与地震速报客户端。">
+<meta property="og:url" content="https://ofkolobai.github.io/OriousQuake/">
+<meta property="og:image" content="https://ofkolobai.github.io/OriousQuake/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OriousQuake — 地震预警与地震速报客户端">
+<meta name="twitter:description" content="与地震波赛跑，让预警先一步抵达。Android 地震预警与地震速报客户端。">
+<meta name="twitter:image" content="https://ofkolobai.github.io/OriousQuake/icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OriousQuake",
+  "operatingSystem": "Android 8.0+",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "1.26.195",
+  "inLanguage": ["zh-CN", "zh-TW", "en", "ja"],
+  "downloadUrl": "https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.apk",
+  "installUrl": "https://github.com/OfkoloBai/OriousQuake/releases/latest",
+  "image": "https://ofkolobai.github.io/OriousQuake/icon.png",
+  "publisher": { "@type": "Organization", "name": "Orious Studio" }
+}
+</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2M4 19.5h16"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3Z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 6.5-2.5 7.5h17C20.5 15.5 18 15 18 9ZM10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4L12 3.5Zm0 6.2v4.6m0 3.1v.2"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.8 2-1.8 0-.8-.6-1.4-.6-2.2 0-1 .8-1.8 1.9-1.8H17a4 4 0 0 0 4-4C21 7 17 3 12 3Z"/><circle cx="7.6" cy="11.4" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.8" r="1" fill="currentColor" stroke="none"/><circle cx="14.2" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="17.2" cy="11" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H15"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.7 7.5 9 4.4-1.3 7.5-4.6 7.5-9V6L12 3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><path d="M12 12h.01M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main" data-i18n="a11y.skip">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="OriousQuake">
+      <img class="brand-icon" src="icon.png" width="36" height="36" alt="">
+      <span class="brand-name">OriousQuake</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="导航菜单" data-i18n-attr="aria-label:nav.menu">
+      <a href="#features" data-i18n="nav.features">功能</a>
+      <a href="#screenshots" data-i18n="nav.screens">应用截图</a>
+      <a href="#download" data-i18n="nav.download">下载</a>
+      <a href="#sources" data-i18n="nav.sources">数据来源</a>
+      <a class="nav-github-mobile" href="https://github.com/OfkoloBai/OriousQuake" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>GitHub
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <label class="lang-picker" title="切换语言" data-i18n-attr="title:nav.lang">
+        <svg class="ico lang-globe" aria-hidden="true"><use href="#i-globe"/></svg>
+        <select id="langSelect" aria-label="切换语言" data-i18n-attr="aria-label:nav.lang">
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+      </label>
+      <a class="btn btn-ghost btn-sm header-github" href="https://github.com/OfkoloBai/OriousQuake" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="导航菜单" aria-expanded="false" aria-controls="siteNav" data-i18n-attr="aria-label:nav.menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <svg class="seismo" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="seismo-gradient" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#b9e56f" stop-opacity="0"/>
+            <stop offset=".45" stop-color="#b9e56f" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#ff8a65" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="seismo-path" d="M0 100 H360 l14 -18 10 34 12 -52 14 78 12 -60 10 28 12 -10 H760 l16 -24 12 48 12 -66 14 82 12 -52 12 12 12 -6 H1120 l14 -30 12 54 12 -70 14 86 12 -52 10 12 H1440" fill="none" stroke="url(#seismo-gradient)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow pill"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.badge">Android 地震预警与地震速报</span></p>
+        <h1>
+          <span data-i18n="hero.title1">与地震波赛跑</span>
+          <span class="grad" data-i18n="hero.title2">让预警先一步抵达</span>
+        </h1>
+        <p class="lead" data-i18n="hero.lead">OriousQuake 是一款 Android 平台的地震预警与地震速报客户端。它聚合多个公开数据源，实时接收 EEW 地震预警，把震级、震中与地震波到达倒计时，第一时间送到你的屏幕上。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.apk" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="hero.cta.download">下载正式版 APK</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#features">
+            <span data-i18n="hero.cta.more">了解功能</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+          </a>
+        </div>
+        <p class="hero-meta"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.meta">v1.26.195 · Android 8.0+ · 约 3.6 MB</span></p>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+        <div class="phone phone-back" aria-hidden="true">
+          <div class="phone-screen">
+            <img src="screenshots/quake-map.png" width="1080" height="2400" alt="OriousQuake 地震信息：全屏分布地图" data-i18n-attr="alt:hero.phone2.alt">
+          </div>
+        </div>
+        <div class="phone phone-front">
+          <div class="phone-screen">
+            <img src="screenshots/home.png" width="1080" height="2400" alt="OriousQuake 首页：监测状态与实时地震预警卡片" data-i18n-attr="alt:hero.phone1.alt">
+          </div>
+        </div>
+
+        <div class="float-card float-a">
+          <span class="float-icon live" aria-hidden="true"><svg class="ico"><use href="#i-radio"/></svg></span>
+          <span class="float-text"><strong data-i18n="hero.float1.title">实时监测中</strong><small data-i18n="hero.float1.sub">所有数据源运行正常</small></span>
+        </div>
+        <div class="float-card float-b">
+          <span class="float-icon alert" aria-hidden="true"><svg class="ico"><use href="#i-alert-triangle"/></svg></span>
+          <span class="float-text"><strong data-i18n="hero.float2.title">EEW 地震预警</strong><small data-i18n="hero.float2.sub">多事件轮播 · 全屏警报</small></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="source-strip reveal">
+        <span class="source-strip-label" data-i18n="strip.label">聚合公开数据源</span>
+        <ul>
+          <li>Wolfx Open API</li>
+          <li>WHEWS</li>
+          <li>USGS</li>
+          <li>Pancakes API GQ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow" data-i18n="features.eyebrow">核心功能</p>
+        <h2 data-i18n="features.title">为抢先一秒而设计</h2>
+        <p class="lead" data-i18n="features.lead">从实时地震预警到多机构震后速报，OriousQuake 把关键信息整理成清晰、可靠的一屏。</p>
+      </header>
+
+      <div class="bento" data-stagger>
+        <article class="card card-wide reveal">
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg class="ico"><use href="#i-activity"/></svg></span>
+            <span class="card-kicker">EEW</span>
+          </div>
+          <h3 data-i18n="f1.title">实时地震预警，不止一条通知</h3>
+          <p data-i18n="f1.desc">并行连接多个公开数据源，实时接收 EEW 地震预警；多条未过期预警以轮播卡片呈现，首页即可掌握全部动态。</p>
+          <div class="notif-stack" aria-hidden="true">
+            <div class="notif notif-1">
+              <span class="notif-ic"><svg class="ico"><use href="#i-bell"/></svg></span>
+              <span data-i18n="f1.step1">一般通知</span><span class="notif-tag">EEW</span>
+            </div>
+            <div class="notif notif-2">
+              <span class="notif-ic"><svg class="ico"><use href="#i-bell"/></svg></span>
+              <span data-i18n="f1.step2">横幅通知</span><span class="notif-tag">EEW</span>
+            </div>
+            <div class="notif notif-3">
+              <span class="notif-ic"><svg class="ico"><use href="#i-alert-triangle"/></svg></span>
+              <span data-i18n="f1.step3">全屏警报</span><span class="notif-tag">EEW</span>
+            </div>
+          </div>
+          <p class="card-note" data-i18n="f1.note">每个 EEW 来源可独立配置三档阈值，按需要选择一般、横幅或全屏提醒。</p>
+        </article>
+
+        <article class="card card-quarter reveal">
+          <div class="card-head">
+            <span class="card-icon mint" aria-hidden="true"><svg class="ico"><use href="#i-map-pin"/></svg></span>
+            <span class="card-kicker">P / S</span>
+          </div>
+          <h3 data-i18n="f2.title">我的位置，倒计时到波前</h3>
+          <p data-i18n="f2.desc">按震中距、震源深度与走时表，估算 P / S 波到达时间；S 波抵达前，每一秒都看得见。</p>
+          <div class="wave-viz" aria-hidden="true">
+            <div class="wave-labels"><span data-i18n="f2.epicenter">震中</span><span data-i18n="f2.me">我的位置</span></div>
+            <div class="wave-track">
+              <span class="wave-p"></span><span class="wave-s"></span>
+            </div>
+            <div class="wave-legend">
+              <span class="wave-key"><i class="k-p"></i><span data-i18n="f2.legend">P 波 / S 波</span></span>
+              <span class="wave-table" data-i18n="f2.note">JMA2001 / AK135 走时表</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-quarter reveal">
+          <div class="card-head">
+            <span class="card-icon amber" aria-hidden="true"><svg class="ico"><use href="#i-layers"/></svg></span>
+            <span class="card-kicker">MAP</span>
+          </div>
+          <h3 data-i18n="f3.title">震中，在地图上清晰可见</h3>
+          <p data-i18n="f3.desc">首页预警、地震详情与通知地图同源；支持多图块源，按震级、深度与发震时间为震中着色。</p>
+          <div class="mag-row" aria-hidden="true">
+            <span class="mag-dot m1"></span><span class="mag-dot m2"></span><span class="mag-dot m3"></span><span class="mag-dot m4"></span><span class="mag-dot m5"></span>
+          </div>
+        </article>
+
+        <article class="card card-quarter reveal">
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg class="ico"><use href="#i-radio"/></svg></span>
+            <span class="card-kicker">SOURCES</span>
+          </div>
+          <h3 data-i18n="f4.title">多机构地震速报</h3>
+          <p data-i18n="f4.desc">汇集 CENC、JMA、CWA、USGS 与 GQ 等来源，同一地震的多份报告自动聚合。</p>
+          <div class="agency-row" aria-hidden="true">
+            <span>CENC</span><span>JMA</span><span>CWA</span><span>USGS</span><span>GQ</span>
+          </div>
+        </article>
+
+        <article class="card card-quarter reveal">
+          <div class="card-head">
+            <span class="card-icon coral" aria-hidden="true"><svg class="ico"><use href="#i-palette"/></svg></span>
+            <span class="card-kicker">THEME</span>
+          </div>
+          <h3 data-i18n="f5.title">一套配色，读懂震级与深度</h3>
+          <p data-i18n="f5.desc">浅色、深色、跟随系统与纯黑模式可选，支持自定义强调色；应用内附配色书色卡，图例一目了然。</p>
+          <div class="theme-row" aria-hidden="true">
+            <span class="swatch s-light"></span><span class="swatch s-dark"></span><span class="swatch s-black"></span><span class="swatch s-accent"></span>
+          </div>
+        </article>
+
+        <article class="card card-half reveal">
+          <div class="card-head">
+            <span class="card-icon amber" aria-hidden="true"><svg class="ico"><use href="#i-clock"/></svg></span>
+            <span class="card-kicker">ARCHIVE</span>
+          </div>
+          <h3 data-i18n="f6.title">从首报、续报到取消，全程留痕</h3>
+          <p data-i18n="f6.desc">EEW 履历保留每一次报告与接收时间，事件详情聚合同一震动的报告链条、通知记录与归档，可随时回看与导出。</p>
+          <div class="chain" aria-hidden="true">
+            <span class="chain-step" data-i18n="f6.c1">第 1 报</span><i>→</i>
+            <span class="chain-step" data-i18n="f6.c2">第 2 报</span><i>→</i>
+            <span class="chain-step chain-end" data-i18n="f6.c3">取消报</span>
+          </div>
+        </article>
+
+        <article class="card card-half reveal">
+          <div class="card-head">
+            <span class="card-icon mint" aria-hidden="true"><svg class="ico"><use href="#i-moon"/></svg></span>
+            <span class="card-kicker">ALERTS</span>
+          </div>
+          <h3 data-i18n="f7.title">只在该提醒的时候提醒</h3>
+          <p data-i18n="f7.desc">按来源独立配置震级与烈度阈值；免打扰、分级屏蔽、提示音与震动均可调，还支持桌面小组件。</p>
+          <div class="levels" aria-hidden="true">
+            <span class="level level-1"><i></i><span data-i18n="f1.step1">一般通知</span></span>
+            <span class="level level-2"><i></i><span data-i18n="f1.step2">横幅通知</span></span>
+            <span class="level level-3"><i></i><span data-i18n="f1.step3">全屏警报</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="section section-screens" id="screenshots">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow" data-i18n="screens.eyebrow">应用截图</p>
+        <h2 data-i18n="screens.title">每一屏，都为关键时刻准备</h2>
+        <p class="lead" data-i18n="screens.lead">真实界面截图。点击任意一张可放大查看。</p>
+      </header>
+
+      <div class="filter-row reveal" id="filters" role="group" aria-label="按类别筛选截图" data-i18n-attr="aria-label:filter.label">
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all">全部</button>
+        <button class="filter" type="button" data-filter="alerts" aria-pressed="false" data-i18n="filter.alerts">预警与监测</button>
+        <button class="filter" type="button" data-filter="quakes" aria-pressed="false" data-i18n="filter.quakes">地震与地图</button>
+        <button class="filter" type="button" data-filter="custom" aria-pressed="false" data-i18n="filter.custom">外观与设置</button>
+      </div>
+
+      <div class="gallery" id="gallery" data-stagger>
+        <button class="shot reveal" type="button" data-shot="home" data-cat="alerts">
+          <span class="shot-frame">
+            <img src="screenshots/home.png" width="1080" height="2400" loading="lazy" decoding="async" alt="首页：监测状态与实时 EEW 卡片" data-i18n-attr="alt:cap.home">
+            <span class="shot-zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span>
+          </span>
+          <span class="shot-meta"><span class="shot-idx">01</span><span class="shot-cap" data-i18n="cap.home">首页 · 监测状态与实时 EEW 卡片</span></span>
+        </button>
+
+        <button class="shot reveal" type="button" data-shot="eew-notification-map" data-cat="alerts">
+          <span class="shot-frame">
+            <img src="screenshots/eew-notification-map.png" width="1080" height="2400" loading="lazy" decoding="async" alt="EEW 通知：展开查看震中地图" data-i18n-attr="alt:cap.eew-notification-map">
+            <span class="shot-zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span>
+          </span>
+          <span class="shot-meta"><span class="shot-idx">02</span><span class="shot-cap" data-i18n="cap.eew-notification-map">EEW 通知 · 展开查看震中地图</span></span>
+        </button>
+
+        <button class="shot reveal" type="button" data-shot="eew-history" data-cat="alerts">
+          <span class="shot-frame">
+            <img src="screenshots/eew-history.png" width="1080" height="2400" loading="lazy" decoding="async" alt="EEW 履历：多报记录与接收时间" data-i18n-attr="alt:cap.eew-history">
+            <span class="shot-zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span>
+          </span>
+          <span class="shot-meta"><span class="shot-idx">03</span><span class="shot-cap" data-i18n="cap.eew-history">EEW 履历 · 多报记录与接收时间</span></span>
+        </button>
+
+        <button class="shot reveal" type="button" data-shot="eew-detail" data-cat="alerts">
+          <span class="shot-frame">
+            <img src="screenshots/eew-detail.png" width="1080" height="2400" loading="lazy" decoding="async" alt="EEW 履历详情：多报链路与震中地图" data-i18n-attr="alt:cap.eew-detail">
+            <span class="shot-zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span>
+          </span>
+          <span class="shot-meta"><span class="shot-idx">04</span><span class="shot-cap" data-i18n="cap.eew-detail">EEW 履历详情 · 多报链路与震中地图</span></span>
+        </button>
+
+        <button class="shot reveal" type="button" data-shot="earthquakes" data-cat="quakes">
+          <span class="shot-frame">
+            <img src="screenshots/earthquakes.png" width="1080" height="2400" loading="lazy" decoding="async" alt="地震信息：多来源筛选、排序与地图入口" data-i18n-attr="alt:cap.earthquakes">
+            <span class="shot-zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span>
+          </span>
+          <span class="shot-meta"><span class="shot-idx">05</span><span class="shot-cap" data-i18n="cap.earthquakes">地震信息 · 多来源筛选、排序与地图入口</span></span>
+        </button>
+
+        <button class="shot reveal" type="button" data-shot="quake-map" data-cat="quakes">
+          <span class="shot-frame">
+            <img src="screenshots/quake-map.png" width="1080" height="2400" loading="lazy" decoding="async" alt="地震页分布图：全屏地图与彩色震中圆点" data-i18n-attr="alt:cap.quake-map">
+            <span class="shot-zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span>
+          </span>
+          <span class="shot-meta"><span class="shot-idx">06</span><span class="shot-cap" data-i18n="cap.quake-map">地震分布图 · 全屏地图与震中圆点</span></span>
+        </button>
+
+        <button class="shot reveal" type="button" data-shot="quake-detail" data-cat="quakes">
+          <span class="shot-frame">
+            <img src="screenshots/quake-detail.png" width="1080" height="2400" loading="lazy" decoding="async" alt="地震详情：参数、震中地图与事件链条" data-i18n-attr="alt:cap.quake-detail">
+            <span class="shot-zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span>
+          </span>
+          <span class="shot-meta"><span class="shot-idx">07</span><span class="shot-cap" data-i18n="cap.quake-detail">地震详情 · 参数、震中与事件链条</span></span>
+        </button>
+
+        <button class="shot reveal" type="button" data-shot="jma-detail" data-cat="quakes">
+          <span class="shot-frame">
+            <img src="screenshots/jma-detail.png" width="1080" height="2400" loading="lazy" decoding="async" alt="JMA 地震详情：震度、地图与详细电文" data-i18n-attr="alt:cap.jma-detail">
+            <span class="shot-zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span>
+          </span>
+          <span class="shot-meta"><span class="shot-idx">08</span><span class="shot-cap" data-i18n="cap.jma-detail">JMA 地震详情 · 震度分布与详细电文</span></span>
+        </button>
+
+        <button class="shot reveal" type="button" data-shot="map-zoom-settings" data-cat="custom">
+          <span class="shot-frame">
+            <img src="screenshots/map-zoom-settings.png" width="1080" height="2400" loading="lazy" decoding="async" alt="外观设置：各类震中地图默认缩放独立调节" data-i18n-attr="alt:cap.map-zoom-settings">
+            <span class="shot-zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span>
+          </span>
+          <span class="shot-meta"><span class="shot-idx">09</span><span class="shot-cap" data-i18n="cap.map-zoom-settings">外观设置 · 各类地图默认缩放独立调节</span></span>
+        </button>
+
+        <button class="shot reveal" type="button" data-shot="color-book" data-cat="custom">
+          <span class="shot-frame">
+            <img src="screenshots/color-book.png" width="1080" height="2400" loading="lazy" decoding="async" alt="关于：配色书色卡与图例配色" data-i18n-attr="alt:cap.color-book">
+            <span class="shot-zoom" aria-hidden="true"><svg class="ico"><use href="#i-expand"/></svg></span>
+          </span>
+          <span class="shot-meta"><span class="shot-idx">10</span><span class="shot-cap" data-i18n="cap.color-book">配色书 · 图例配色与刻度</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section class="section" id="sources">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow" data-i18n="sources.eyebrow">数据来源</p>
+        <h2 data-i18n="sources.title">开放数据，汇聚成一张地震情报网</h2>
+        <p class="lead" data-i18n="sources.lead">OriousQuake 聚合以下公开数据源，把不同机构的预警与速报带到同一个客户端。</p>
+      </header>
+
+      <div class="sources-grid" data-stagger>
+        <a class="source-card reveal" href="https://wolfx.jp/zh/docs/open-api" target="_blank" rel="noopener">
+          <div class="source-top"><span class="source-no">01</span><span class="source-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-up-right"/></svg></span></div>
+          <h3>Wolfx Open API</h3>
+          <p data-i18n="src.wolfx.desc">实时 EEW 地震预警与地震信息</p>
+        </a>
+        <a class="source-card reveal" href="https://api.beecld.com/docs#overview" target="_blank" rel="noopener">
+          <div class="source-top"><span class="source-no">02</span><span class="source-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-up-right"/></svg></span></div>
+          <h3>WHEWS</h3>
+          <p data-i18n="src.whews.desc">多机构预警与速报的实时推送</p>
+        </a>
+        <a class="source-card reveal" href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">
+          <div class="source-top"><span class="source-no">03</span><span class="source-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-up-right"/></svg></span></div>
+          <h3>USGS</h3>
+          <p data-i18n="src.usgs.desc">经 WHEWS 获取的历史地震目录（仅地震信息）</p>
+        </a>
+        <a class="source-card reveal" href="https://wiki.aloys23.link/wiki/PancakesAPI/gq" target="_blank" rel="noopener">
+          <div class="source-top"><span class="source-no">04</span><span class="source-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-up-right"/></svg></span></div>
+          <h3>Pancakes API GQ</h3>
+          <p data-i18n="src.gq.desc">GQ 地震预警与最近地震列表</p>
+        </a>
+      </div>
+
+      <p class="disclaimer reveal" role="note">
+        <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span data-i18n="src.note">地震预警与速报信息仅供参考，不代表官方发布。请始终以官方发布的预警信息与避险指引为准。</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section section-download" id="download">
+    <div class="container">
+      <div class="download-card reveal">
+        <div class="dl-main">
+          <p class="eyebrow" data-i18n="dl.eyebrow">下载</p>
+          <h2 data-i18n="dl.title">把 OriousQuake 装进口袋</h2>
+          <p class="lead" data-i18n="dl.lead">正式版 Android 安装包，直接下载安装。</p>
+          <div class="dl-badges">
+            <span class="dl-badge"><span class="live-dot" aria-hidden="true"></span><span data-i18n="dl.badge">最新正式版</span></span>
+            <span class="dl-date" data-i18n="dl.dateline">v1.26.195 · 发布于 2026-12-19</span>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-dark btn-lg" href="https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.apk" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="dl.apk">下载 APK</span>
+            </a>
+            <a class="btn btn-outline-dark btn-lg" href="https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.zip" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="dl.zip">下载 ZIP 发布包</span>
+            </a>
+          </div>
+          <div class="dl-meta">
+            <span data-i18n="dl.apkmeta">APK · 约 3.6 MB</span>
+            <span data-i18n="dl.zipmeta">ZIP · 约 2.8 MB（APK + LICENSE + 安装说明）</span>
+          </div>
+          <a class="dl-all" href="https://github.com/OfkoloBai/OriousQuake/releases" target="_blank" rel="noopener">
+            <span data-i18n="dl.all">全部版本与更新日志</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </div>
+
+        <aside class="dl-side">
+          <dl class="dl-facts">
+            <div>
+              <dt data-i18n="dl.req.k">系统要求</dt>
+              <dd data-i18n="dl.req.v">Android 8.0 及以上（minSdk 26）</dd>
+            </div>
+            <div>
+              <dt data-i18n="dl.license.k">许可协议</dt>
+              <dd data-i18n="dl.license.v">个人免费使用，非商业用途</dd>
+            </div>
+          </dl>
+          <div class="checksum">
+            <div class="checksum-head">
+              <span data-i18n="dl.sha">APK SHA-256</span>
+              <button class="copy-btn" id="copySha" type="button">
+                <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span id="copyShaText" data-i18n="dl.copy">复制</span>
+              </button>
+            </div>
+            <code id="shaValue">c841cabe6ab5fc1a55897a86ee6d1a879b460884ab841d2ec93f9b31969d2de2</code>
+          </div>
+        </aside>
+
+        <div class="dl-steps">
+          <h3 data-i18n="dl.install.title">安装与升级</h3>
+          <ol>
+            <li><span class="step-no">01</span><p data-i18n="dl.step1">下载 APK，并允许浏览器或文件管理器安装未知来源应用。</p></li>
+            <li><span class="step-no">02</span><p data-i18n="dl.step2">打开安装包完成安装；使用同一签名密钥的旧版本可直接覆盖升级，数据保留。</p></li>
+            <li><span class="step-no">03</span><p data-i18n="dl.step3">正式版可在 设置 › 更新 中手动检查更新，也可开启自动检查与下载（默认关闭）。</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="OriousQuake">
+        <img class="brand-icon" src="icon.png" width="36" height="36" alt="" loading="lazy">
+        <span class="brand-name">OriousQuake</span>
+      </a>
+      <p data-i18n="footer.tagline">把地震预警与速报，清晰地带到每一块 Android 屏幕上。</p>
+      <p class="footer-license" data-i18n="footer.license">OriousQuake 著作权归 Orious Studio 所有，对个人用户免费，可用于个人、非商业用途。</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.col1">探索</h4>
+      <a href="#features" data-i18n="nav.features">功能</a>
+      <a href="#screenshots" data-i18n="nav.screens">应用截图</a>
+      <a href="#download" data-i18n="nav.download">下载</a>
+      <a href="#sources" data-i18n="nav.sources">数据来源</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.col2">项目</h4>
+      <a href="https://github.com/OfkoloBai/OriousQuake" target="_blank" rel="noopener" data-i18n="footer.repo">GitHub 仓库</a>
+      <a href="https://github.com/OfkoloBai/OriousQuake/releases" target="_blank" rel="noopener" data-i18n="footer.releases">版本发布</a>
+      <a href="https://github.com/OfkoloBai/OriousQuake/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.licenseLabel">许可协议</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span data-i18n="footer.rights">© 2026 Orious Studio</span>
+    <span class="footer-tech">Android · Kotlin · Jetpack Compose</span>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="查看截图" data-i18n-attr="aria-label:lb.label">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="关闭" data-i18n-attr="aria-label:lb.close">
+    <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一张" data-i18n-attr="aria-label:lb.prev">
+    <svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+  </button>
+  <figure class="lb-figure">
+    <img class="lb-img" id="lbImg" src="screenshots/home.png" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张" data-i18n-attr="aria-label:lb.next">
+    <svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+  </button>
+</dialog>
+
+<script src="assets/i18n.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
