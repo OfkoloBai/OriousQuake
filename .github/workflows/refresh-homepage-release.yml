@@ -1,0 +1,118 @@
+name: Refresh homepage latest release
+
+on:
+  release:
+    types: [published, edited, deleted, released]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-homepage-release
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout homepage branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+
+      - name: Update release.json from GitHub's latest release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.request
+          from pathlib import Path
+
+          REPO = "OfkoloBai/OriousQuake"
+          api_url = f"https://api.github.com/repos/{REPO}/releases/latest"
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "oriousquake-homepage-release-sync",
+          }
+          token = os.environ.get("GITHUB_TOKEN", "").strip()
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          request = urllib.request.Request(api_url, headers=headers)
+          with urllib.request.urlopen(request, timeout=30) as response:
+              release = json.load(response)
+
+          tag = str(release.get("tag_name") or "").strip()
+          version = tag[1:] if tag.lower().startswith("v") else tag
+          if not re.fullmatch(r"\d+(?:\.\d+)+", version):
+              raise SystemExit(f"Unexpected release tag: {tag!r}")
+
+          assets = release.get("assets") or []
+
+          def pick(extension):
+              matches = [a for a in assets if str(a.get("name", "")).lower().endswith(extension)]
+              preferred = [a for a in matches if "release" in str(a.get("name", "")).lower()]
+              return (preferred or matches or [None])[0]
+
+          def sha_for(asset):
+              digest = str(asset.get("digest") or "").strip()
+              match = re.fullmatch(r"sha256:([0-9a-fA-F]{64})", digest)
+              if match:
+                  return match.group(1).lower()
+              # Older API responses may omit `digest`; fall back to the SHA-256 listed in the release notes.
+              body = str(release.get("body") or "")
+              match = re.search(re.escape(str(asset.get("name", ""))) + r"[\s：:]+([0-9a-fA-F]{64})", body)
+              return match.group(1).lower() if match else ""
+
+          apk = pick(".apk")
+          zip_file = pick(".zip")
+          if not apk:
+              raise SystemExit("The latest release has no APK asset")
+
+          def asset_info(asset, with_sha=False):
+              info = {
+                  "name": asset["name"],
+                  "url": asset["browser_download_url"],
+                  "size": int(asset["size"]),
+              }
+              if with_sha:
+                  info["sha256"] = sha_for(asset)
+              return info
+
+          payload = {
+              "version": version,
+              "tag_name": tag,
+              "published_at": release.get("published_at") or release.get("created_at") or "",
+              "html_url": release.get("html_url") or f"https://github.com/{REPO}/releases/tag/{tag}",
+              "apk": asset_info(apk, with_sha=True),
+              "zip": asset_info(zip_file) if zip_file else None,
+          }
+
+          target = Path("release.json")
+          text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+          if target.exists() and target.read_text(encoding="utf-8") == text:
+              print(f"release.json is already up to date ({tag})")
+          else:
+              target.write_text(text, encoding="utf-8")
+              print(f"Wrote release.json for {tag}")
+          PY
+
+      - name: Commit and push when release data changed
+        run: |
+          if [ -z "$(git status --porcelain -- release.json)" ]; then
+            echo "release.json is already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release.json
+          git commit -m "Refresh latest release data on homepage"
+          git push origin HEAD:gh-pages
