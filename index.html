@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="assets/style.css">
-<script type="application/ld+json">
+<script type="application/ld+json" id="appLd">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -129,7 +129,7 @@
         </h1>
         <p class="lead" data-i18n="hero.lead">OriousQuake 是一款 Android 平台的地震预警与地震速报客户端。它聚合多个公开数据源，实时接收 EEW 地震预警，把震级、震中与地震波到达倒计时，第一时间送到你的屏幕上。</p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.apk" target="_blank" rel="noopener">
+          <a class="btn btn-primary btn-lg" href="https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.apk" target="_blank" rel="noopener" data-release-link="apk">
             <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="hero.cta.download">下载正式版 APK</span>
           </a>
           <a class="btn btn-ghost btn-lg" href="#features">
@@ -449,10 +449,10 @@
             <span class="dl-date" data-i18n="dl.dateline">v1.26.195 · 发布于 2026-12-19</span>
           </div>
           <div class="dl-actions">
-            <a class="btn btn-dark btn-lg" href="https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.apk" target="_blank" rel="noopener">
+            <a class="btn btn-dark btn-lg" href="https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.apk" target="_blank" rel="noopener" data-release-link="apk">
               <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="dl.apk">下载 APK</span>
             </a>
-            <a class="btn btn-outline-dark btn-lg" href="https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.zip" target="_blank" rel="noopener">
+            <a class="btn btn-outline-dark btn-lg" href="https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.zip" target="_blank" rel="noopener" data-release-link="zip">
               <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="dl.zip">下载 ZIP 发布包</span>
             </a>
           </div>
@@ -548,6 +548,7 @@
 </dialog>
 
 <script src="assets/i18n.js" defer></script>
+<script src="assets/release-core.js" defer></script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

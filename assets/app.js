@@ -7,6 +7,30 @@
   var SUPPORTED = ["zh-CN", "zh-TW", "en", "ja"];
   var STORAGE_KEY = "oq-lang";
   var currentLang = FALLBACK;
+  var releaseCore = window.OQReleaseCore || null;
+  var RELEASE_API_URL = "https://api.github.com/repos/OfkoloBai/OriousQuake/releases/latest";
+  var RELEASE_SNAPSHOT_URL = "release.json";
+  var RELEASE_POLL_MS = 5 * 60 * 1000;
+  var RELEASE_MIN_GAP_MS = 60 * 1000;
+  var DEFAULT_RELEASE = {
+    tag_name: "v1.26.195",
+    version: "1.26.195",
+    published_at: "2026-12-19T11:03:19Z",
+    html_url: "https://github.com/OfkoloBai/OriousQuake/releases/tag/v1.26.195",
+    apk: {
+      name: "OriousQuake-1.26.195-release.apk",
+      url: "https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.apk",
+      size: 3782514,
+      sha256: "c841cabe6ab5fc1a55897a86ee6d1a879b460884ab841d2ec93f9b31969d2de2"
+    },
+    zip: {
+      name: "OriousQuake-1.26.195-release.zip",
+      url: "https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.195/OriousQuake-1.26.195-release.zip",
+      size: 2977071
+    }
+  };
+  var currentRelease = DEFAULT_RELEASE;
+  var lastReleaseFetch = 0;
 
   var header = document.getElementById("siteHeader");
   var navToggle = document.getElementById("navToggle");
@@ -54,6 +78,25 @@
     if (el) el.setAttribute("content", value);
   }
 
+  function sizeLabel(bytes) {
+    if (releaseCore && releaseCore.formatSize) return releaseCore.formatSize(bytes);
+    if (typeof bytes !== "number" || !isFinite(bytes) || bytes <= 0) return "—";
+    return (bytes / 1048576).toFixed(1) + " MB";
+  }
+
+  function interpolate(text) {
+    var release = currentRelease || DEFAULT_RELEASE;
+    var vars = {
+      version: release.version,
+      date: (release.published_at || "").slice(0, 10) || "—",
+      apkSize: sizeLabel(release.apk && release.apk.size),
+      zipSize: sizeLabel(release.zip && release.zip.size)
+    };
+    return String(text).replace(/\{(version|date|apkSize|zipSize)\}/g, function (match, key) {
+      return vars[key] != null ? vars[key] : "";
+    });
+  }
+
   function applyLanguage(lang, options) {
     options = options || {};
     if (SUPPORTED.indexOf(lang) === -1) lang = FALLBACK;
@@ -73,7 +116,7 @@
       var key = nodes[i].getAttribute("data-i18n");
       var node = nodes[i];
       if (node === copyText && copyBtn && copyBtn.classList.contains("copied")) continue;
-      node.textContent = t(key);
+      node.textContent = interpolate(t(key));
     }
 
     var attrNodes = document.querySelectorAll("[data-i18n-attr]");
@@ -81,7 +124,7 @@
       var pairs = attrNodes[j].getAttribute("data-i18n-attr").split(";");
       for (var k = 0; k < pairs.length; k++) {
         var parts = pairs[k].trim().split(":");
-        if (parts.length === 2) attrNodes[j].setAttribute(parts[0].trim(), t(parts[1].trim()));
+        if (parts.length === 2) attrNodes[j].setAttribute(parts[0].trim(), interpolate(t(parts[1].trim())));
       }
     }
 
@@ -289,6 +332,107 @@
     });
   }
 
+  /* ---------- Latest GitHub release ---------- */
+  function syncReleaseToDom() {
+    var release = currentRelease;
+
+    var apkLinks = document.querySelectorAll('[data-release-link="apk"]');
+    for (var i = 0; i < apkLinks.length; i++) {
+      apkLinks[i].setAttribute("href", release.apk.url);
+    }
+
+    var zipLinks = document.querySelectorAll('[data-release-link="zip"]');
+    for (var j = 0; j < zipLinks.length; j++) {
+      if (release.zip) {
+        zipLinks[j].setAttribute("href", release.zip.url);
+        zipLinks[j].style.display = "";
+      } else {
+        zipLinks[j].style.display = "none";
+      }
+    }
+
+    if (shaValue) shaValue.textContent = release.apk.sha256 || "—";
+    if (copyBtn) {
+      copyBtn.disabled = !release.apk.sha256;
+      copyBtn.style.display = release.apk.sha256 ? "" : "none";
+      if (!release.apk.sha256) copyBtn.classList.remove("copied");
+    }
+
+    var ld = document.getElementById("appLd");
+    if (ld) {
+      try {
+        var data = JSON.parse(ld.textContent);
+        data.softwareVersion = release.version;
+        data.downloadUrl = release.apk.url;
+        data.installUrl = "https://github.com/OfkoloBai/OriousQuake/releases/latest";
+        ld.textContent = JSON.stringify(data, null, 2);
+      } catch (err) { /* keep the baked JSON-LD */ }
+    }
+  }
+
+  function acceptRelease(candidate) {
+    if (!candidate || !releaseCore) return false;
+    var order = releaseCore.compareVersions(candidate.version, currentRelease.version);
+    if (order < 0) return false;
+    if (order === 0 &&
+        candidate.apk.url === currentRelease.apk.url &&
+        (candidate.apk.sha256 || "") === (currentRelease.apk.sha256 || "")) {
+      return false;
+    }
+    currentRelease = candidate;
+    syncReleaseToDom();
+    applyLanguage(currentLang, {});
+    return true;
+  }
+
+  function fetchReleaseJson(url, timeoutMs) {
+    if (typeof window.fetch !== "function" || typeof window.AbortController !== "function") {
+      return Promise.reject(new Error("fetch not supported"));
+    }
+    var controller = new window.AbortController();
+    var timer = window.setTimeout(function () { controller.abort(); }, timeoutMs);
+    return window.fetch(url, {
+      method: "GET",
+      cache: "no-store",
+      headers: { "Accept": "application/json, application/vnd.github+json" },
+      signal: controller.signal
+    }).then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    }).then(function (data) {
+      window.clearTimeout(timer);
+      return data;
+    }, function (err) {
+      window.clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function refreshRelease() {
+    lastReleaseFetch = Date.now();
+    fetchReleaseJson(RELEASE_SNAPSHOT_URL + "?t=" + Date.now(), 8000).then(function (raw) {
+      var release = releaseCore.extractFromSnapshot(raw);
+      if (release) acceptRelease(release);
+    }, function () { /* snapshot unavailable; keep current data */ });
+    fetchReleaseJson(RELEASE_API_URL, 8000).then(function (raw) {
+      var release = releaseCore.extractFromApi(raw);
+      if (release) acceptRelease(release);
+    }, function () { /* rate limited or offline; snapshot or baked data remains */ });
+  }
+
+  function initReleaseTracking() {
+    if (!releaseCore) return;
+    syncReleaseToDom();
+    if (typeof window.fetch !== "function") return;
+    refreshRelease();
+    window.setInterval(function () {
+      if (!document.hidden) refreshRelease();
+    }, RELEASE_POLL_MS);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && Date.now() - lastReleaseFetch >= RELEASE_MIN_GAP_MS) refreshRelease();
+    });
+  }
+
   /* ---------- Reveal on scroll ---------- */
   function initReveal() {
     var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
@@ -341,4 +485,5 @@
     initialLang = normalizeLang(navLang);
   }
   applyLanguage(initialLang || FALLBACK, {});
+  initReleaseTracking();
 })();
