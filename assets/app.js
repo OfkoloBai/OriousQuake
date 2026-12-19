@@ -5,6 +5,7 @@
   var I18N = window.OQ_I18N || {};
   var FALLBACK = "zh-CN";
   var SUPPORTED = ["zh-CN", "zh-TW", "en", "ja"];
+  var LANG_LABELS = { "zh-CN": "简体中文", "zh-TW": "繁體中文", "en": "English", "ja": "日本語" };
   var STORAGE_KEY = "oq-lang";
   var currentLang = FALLBACK;
   var releaseCore = window.OQReleaseCore || null;
@@ -34,7 +35,11 @@
 
   var header = document.getElementById("siteHeader");
   var navToggle = document.getElementById("navToggle");
-  var langSelect = document.getElementById("langSelect");
+  var langSwitch = document.getElementById("langSwitch");
+  var langButton = document.getElementById("langButton");
+  var langMenu = document.getElementById("langMenu");
+  var langCurrent = document.getElementById("langCurrent");
+  var langOptions = langMenu ? Array.prototype.slice.call(langMenu.querySelectorAll(".lang-option")) : [];
   var filters = document.getElementById("filters");
   var gallery = document.getElementById("gallery");
   var lightbox = document.getElementById("lightbox");
@@ -128,7 +133,10 @@
       }
     }
 
-    if (langSelect) langSelect.value = lang;
+    if (langCurrent) langCurrent.textContent = LANG_LABELS[lang] || lang;
+    for (var li = 0; li < langOptions.length; li++) {
+      langOptions[li].setAttribute("aria-checked", langOptions[li].getAttribute("data-lang") === lang ? "true" : "false");
+    }
 
     if (options.persist) {
       try { localStorage.setItem(STORAGE_KEY, lang); } catch (err) { /* private mode */ }
@@ -181,9 +189,63 @@
   updateHeader();
 
   /* ---------- Language selector ---------- */
-  if (langSelect) {
-    langSelect.addEventListener("change", function () {
-      applyLanguage(langSelect.value, { persist: true, updateUrl: true });
+  function setLangMenu(open) {
+    if (!langSwitch || !langButton) return;
+    langSwitch.classList.toggle("is-open", open);
+    langButton.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  if (langSwitch && langButton && langMenu) {
+    langButton.addEventListener("click", function () {
+      var willOpen = !langSwitch.classList.contains("is-open");
+      closeMenu();
+      setLangMenu(willOpen);
+      if (willOpen) {
+        var checked = langMenu.querySelector('.lang-option[aria-checked="true"]');
+        if (checked) {
+          window.setTimeout(function () {
+            if (langSwitch.classList.contains("is-open")) checked.focus();
+          }, 30);
+        }
+      }
+    });
+
+    for (var lo = 0; lo < langOptions.length; lo++) {
+      (function (option) {
+        option.addEventListener("click", function () {
+          var next = option.getAttribute("data-lang");
+          if (next && next !== currentLang) {
+            applyLanguage(next, { persist: true, updateUrl: true });
+          }
+          setLangMenu(false);
+          langButton.focus();
+        });
+        option.addEventListener("keydown", function (event) {
+          var index = langOptions.indexOf(option);
+          var target = null;
+          if (event.key === "ArrowDown") target = langOptions[(index + 1) % langOptions.length];
+          else if (event.key === "ArrowUp") target = langOptions[(index - 1 + langOptions.length) % langOptions.length];
+          else if (event.key === "Home") target = langOptions[0];
+          else if (event.key === "End") target = langOptions[langOptions.length - 1];
+          if (target) {
+            event.preventDefault();
+            target.focus();
+          }
+        });
+      })(langOptions[lo]);
+    }
+
+    document.addEventListener("click", function (event) {
+      if (langSwitch.classList.contains("is-open") && !langSwitch.contains(event.target)) setLangMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && langSwitch.classList.contains("is-open")) {
+        setLangMenu(false);
+        langButton.focus();
+      }
+    });
+    langSwitch.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !langSwitch.contains(event.relatedTarget)) setLangMenu(false);
     });
   }
 
