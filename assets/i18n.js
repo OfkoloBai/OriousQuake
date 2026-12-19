@@ -73,7 +73,7 @@ window.OQ_I18N = {
     "cap.quake-map": "地震分布图 · 全屏地图与震中圆点",
     "cap.quake-detail": "地震详情 · 参数、震中与事件链条",
     "cap.jma-detail": "JMA 地震详情 · 震源候选与各产品电文",
-    "cap.map-zoom-settings": "外观设置 · 各类地图默认缩放独立调节",
+    "cap.alert-thresholds": "预警与阈值 · 按来源分级配置提醒",
     "cap.color-book": "配色书 · 图例配色与刻度",
 
     "sources.eyebrow": "数据来源",
@@ -195,7 +195,7 @@ window.OQ_I18N = {
     "cap.quake-map": "地震分布圖 · 全螢幕地圖與震央圓點",
     "cap.quake-detail": "地震詳情 · 參數、震央與事件鏈",
     "cap.jma-detail": "JMA 地震詳情 · 震源候選與各產品電文",
-    "cap.map-zoom-settings": "外觀設定 · 各類地圖預設縮放獨立調整",
+    "cap.alert-thresholds": "預警與閾值 · 依來源分級設定提醒",
     "cap.color-book": "配色書 · 圖例配色與刻度",
 
     "sources.eyebrow": "資料來源",
@@ -317,7 +317,7 @@ window.OQ_I18N = {
     "cap.quake-map": "Earthquake distribution map · Full-screen map with colored epicenters",
     "cap.quake-detail": "Earthquake details · Parameters, epicenter & event chain",
     "cap.jma-detail": "JMA earthquake details · Source candidates and product bulletins",
-    "cap.map-zoom-settings": "Appearance · Independent default zoom per map",
+    "cap.alert-thresholds": "Alerts & thresholds · Per-source, per-level alert settings",
     "cap.color-book": "Color book · Legend colors and scales",
 
     "sources.eyebrow": "Data sources",
@@ -439,7 +439,7 @@ window.OQ_I18N = {
     "cap.quake-map": "地震分布マップ · 全画面表示と色分けされた震央",
     "cap.quake-detail": "地震詳細 · パラメータ、震央、イベントチェーン",
     "cap.jma-detail": "JMA 地震詳細 · 震源候補と各プロダクトの電文",
-    "cap.map-zoom-settings": "外観設定 · 地図ごとにデフォルト表示倍率を調整",
+    "cap.alert-thresholds": "警報としきい値 · 発生源とレベルごとに通知を設定",
     "cap.color-book": "配色ブック · 凡例の配色と目盛り",
 
     "sources.eyebrow": "データソース",
