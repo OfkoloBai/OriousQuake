@@ -108,13 +108,13 @@ window.OQ_I18N = {
     "dl.step3": "正式版可在 设置 › 更新 中手动检查更新，也可开启自动检查与下载（默认关闭）。",
 
     "footer.tagline": "把地震预警与速报，清晰地带到每一块 Android 屏幕上。",
-    "footer.license": "OriousQuake 著作权归 Orious Studio 所有，对个人用户免费，可用于个人、非商业用途。",
+    "footer.licenseBefore": "OriousQuake 著作权归 ",
+    "footer.licenseAfter": " 所有，对个人用户免费，可用于个人、非商业用途。",
     "footer.col1": "探索",
     "footer.col2": "项目",
     "footer.repo": "GitHub 仓库",
     "footer.releases": "版本发布",
     "footer.licenseLabel": "许可协议",
-    "footer.rights": "© 2026 Orious Studio",
 
     "lb.label": "查看截图",
     "lb.close": "关闭",
@@ -230,13 +230,13 @@ window.OQ_I18N = {
     "dl.step3": "正式版可在「設定 › 更新」中手動檢查更新，也可開啟自動檢查與下載（預設關閉）。",
 
     "footer.tagline": "把地震預警與速報，清晰帶到每一塊 Android 螢幕上。",
-    "footer.license": "OriousQuake 著作權歸 Orious Studio 所有，對個人使用者免費，可用於個人、非商業用途。",
+    "footer.licenseBefore": "OriousQuake 著作權歸 ",
+    "footer.licenseAfter": " 所有，對個人使用者免費，可用於個人、非商業用途。",
     "footer.col1": "探索",
     "footer.col2": "專案",
     "footer.repo": "GitHub 儲存庫",
     "footer.releases": "版本發布",
     "footer.licenseLabel": "授權條款",
-    "footer.rights": "© 2026 Orious Studio",
 
     "lb.label": "檢視截圖",
     "lb.close": "關閉",
@@ -352,13 +352,13 @@ window.OQ_I18N = {
     "dl.step3": "In the stable build, check for updates manually under Settings › Update, or turn on automatic checks and downloads (off by default).",
 
     "footer.tagline": "Bringing earthquake warnings and rapid reports clearly to every Android screen.",
-    "footer.license": "OriousQuake is copyright Orious Studio. It is free for individual users for personal, non-commercial use.",
+    "footer.licenseBefore": "OriousQuake is copyright ",
+    "footer.licenseAfter": ". It is free for individual users for personal, non-commercial use.",
     "footer.col1": "Explore",
     "footer.col2": "Project",
     "footer.repo": "GitHub repository",
     "footer.releases": "Releases",
     "footer.licenseLabel": "License",
-    "footer.rights": "© 2026 Orious Studio",
 
     "lb.label": "Screenshot viewer",
     "lb.close": "Close",
@@ -474,13 +474,13 @@ window.OQ_I18N = {
     "dl.step3": "正式版では「設定 › 更新」から手動で更新を確認できます。自動確認とダウンロードも有効にできます（既定ではオフ）。",
 
     "footer.tagline": "地震速報と地震情報を、すべての Android の画面へ、わかりやすく。",
-    "footer.license": "OriousQuake の著作権は Orious Studio に帰属します。個人利用（非商用）に限り無料です。",
+    "footer.licenseBefore": "OriousQuake の著作権は ",
+    "footer.licenseAfter": " に帰属します。個人利用（非商用）に限り無料です。",
     "footer.col1": "見る",
     "footer.col2": "プロジェクト",
     "footer.repo": "GitHub リポジトリ",
     "footer.releases": "リリース",
     "footer.licenseLabel": "ライセンス",
-    "footer.rights": "© 2026 Orious Studio",
 
     "lb.label": "スクリーンショットビューアー",
     "lb.close": "閉じる",

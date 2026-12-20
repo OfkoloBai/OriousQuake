@@ -1160,6 +1160,16 @@ button { font: inherit; color: inherit; }
 .footer-brand .brand { margin-bottom: 16px; }
 .footer-brand p { max-width: 430px; color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
 .footer-brand .footer-license { margin-top: 10px; color: var(--faint); font-size: 0.79rem; line-height: 1.7; }
+.footer-license a,
+.footer-bottom a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.footer-license a:hover,
+.footer-bottom a:hover { color: var(--lime); }
 .footer-col h4 {
   margin-bottom: 14px;
   color: var(--faint);
