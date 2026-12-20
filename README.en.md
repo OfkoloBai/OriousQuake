@@ -78,7 +78,7 @@ For the full changelog, see [Releases](https://github.com/OfkoloBai/OriousQuake/
 
 ## License
 
-OriousQuake is copyrighted by Orious Studio and offered free of charge to individual users: you may install it on your own devices and use it for personal, non-commercial purposes. You are welcome to download and use it.
+OriousQuake is copyrighted by [Orious Studio](https://github.com/OfkoloBai) and offered free of charge to individual users: you may install it on your own devices and use it for personal, non-commercial purposes. You are welcome to download and use it.
 
 The full terms are in [LICENSE](LICENSE) and can also be read offline in the app under Settings > About > License. Commercial or other uses are governed by that license; third-party open-source components follow their respective licenses, which are available under Settings > About > Open-source licenses.
 
@@ -88,4 +88,4 @@ Earthquake early warning and rapid report information is provided by [Wolfx Open
 
 ---
 
-Orious Studio
+[Orious Studio](https://github.com/OfkoloBai)

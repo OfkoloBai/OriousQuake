@@ -78,7 +78,7 @@ OriousQuake 對個人使用者免費提供，可在自有裝置上安裝並用�
 
 ## 許可協議
 
-OriousQuake 的著作權歸 Orious Studio 所有，對個人使用者免費：可在自有裝置上安裝並用於個人、非商業用途，歡迎下載使用。
+OriousQuake 的著作權歸 [Orious Studio](https://github.com/OfkoloBai) 所有，對個人使用者免費：可在自有裝置上安裝並用於個人、非商業用途，歡迎下載使用。
 
 完整條款見 [LICENSE](LICENSE)，也可在應用程式內「設定 > 關於 > 許可協議」離線查看。商用或其他用途請以該協議為準；第三方開源元件遵循各自許可證，可在「設定 > 關於 > 開源許可」瞭解。
 
@@ -88,4 +88,4 @@ OriousQuake 的著作權歸 Orious Studio 所有，對個人使用者免費：�
 
 ---
 
-Orious Studio
+[Orious Studio](https://github.com/OfkoloBai)
