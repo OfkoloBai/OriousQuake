@@ -40,7 +40,8 @@ Features:
 - Specialized earthquake data: JMA earthquake details (hypocenter candidates, product messages, prefecture/region/municipality/station shindo and long-period ground motion tables, with collapsible long sections), JMA tsunami and special earthquake information, CWA shindo distribution, and CENC rapid intensity reports; multiple reports for the same earthquake are grouped automatically and historical reports can be expanded to view each report's detail
 - Appearance and settings: light, dark, follow-system, and pure-black modes, preset theme colors, wallpaper-based colors, and custom accent colors; the About page's color-book swatches show the mapping actually used by the app, including refined tsunami-height ticks; map tile source selection, archive size limit, long-press log copy, and factory reset
 - Custom data sources, local archive, and export
-- Debug logs: structured entries showing time, level, component, message, and stack details, with level filtering, TXT export, and clear; unified Chinese log wording, and expected shutdowns such as stopping monitoring or switching sources are no longer logged as warnings or errors
+- Recent enhancements: EEW history and both EEW and earthquake event-detail chains show each GQ report's own quality using concise labels ("Quality N%" / "Quality unknown") without copying the latest report's values to older records; earthquake details link to the official USGS, Taiwan CWA, or Japan Meteorological Agency page when the event can be reliably identified (JMA resolves the latest official bulletin ID dynamically); JMA focal depths of 0 km display correctly; back-to-top on Home, Earthquakes, and EEW History scrolls continuously frame by frame with smooth deceleration and can be cancelled by touch; icons follow Material 3 semantics, bottom-navigation icons are filled when selected and outlined otherwise, and the wave-arrival progress bar uses a filled house icon
+- Debug logs: structured entries showing time, level, component, message, and stack details, with filtering by level and keywords (case-insensitive; all terms must match; quoted phrases supported), TXT export, and clear; clear removes only currently matched logs while export always includes all saved logs; unified Chinese log wording, and expected shutdowns such as stopping monitoring or switching sources are no longer logged as warnings or errors
 - Interface in Simplified Chinese, English, Japanese, and Traditional Chinese
 
 OriousQuake is free for personal use: you may install it on your own devices and use it for personal, non-commercial purposes. This repository publishes official release builds and release notes.
@@ -71,7 +72,7 @@ See [Releases](https://github.com/OfkoloBai/OriousQuake/releases/latest) for the
 - Requirements: Android 8.0 or later (minSdk 26, targetSdk 35)
 - Installation: allow "Install unknown apps" for your browser or file manager, then open the APK to install
 - Upgrading: builds signed with the same key can be installed over older versions with data preserved
-- OriousQuake does not include automatic updates; check this repository's Releases for new versions
+- Release builds include optional auto-update (off by default): check manually under Settings › Update, or enable automatic checks and downloads; after downloading, the APK's SHA-256, package name, version, and release signing certificate are verified before the system installer completes the upgrade. Debug builds do not include this feature
 
 For the full changelog, see [Releases](https://github.com/OfkoloBai/OriousQuake/releases).
 
