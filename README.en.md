@@ -1,8 +1,3 @@
-> [!IMPORTANT]
-> **Notice: This update includes critical reliability fixes — please update to v1.26.224 as soon as possible.**
->
-> This release fixes an issue where a strong-earthquake full-screen alarm might not appear or wake the screen while the device was off or locked, and an Android 16 issue where new strong-earthquake alerts could be auto-grouped by the system, preventing the full-screen alarm from appearing or the alert sound from playing correctly when several notifications were active. On Android 14 and later, please also make sure “Full-screen notifications” is allowed for OriousQuake so alarms can wake the screen reliably.
-
 <div align="center">
 
 <img src="icon.png" width="112" alt="OriousQuake icon">
@@ -35,8 +30,7 @@ OriousQuake is an Android client for earthquake early warnings (EEW) and rapid e
 - **Earthquake information and maps**: Browse multi-source lists with filters, sorting, and search, then switch to a full-screen earthquake distribution map or open detailed epicenter maps colored by magnitude and depth.
 - **Specialized earthquake details**: View JMA seismic intensity and long-period ground-motion classes, CWA intensity distributions, CENC seismic intensity bulletins, and JMA tsunami information and detailed reports. Multiple reports for the same earthquake are grouped automatically.
 - **EEW history and event chains**: Review earlier warnings and revisions, linked into event chains for each earthquake.
-- **Notifications and alert thresholds**: Customize alert sounds, vibration, Do Not Disturb, and per-source thresholds. Each of the five alert categories has its own volume and uses the system alarm audio stream, and queued notification sounds play one after another in full.
-- **Permissions and system**: Review permission status and, on Android 14 and later, open full-screen notification settings. An advanced permission guide detects your phone brand and provides steps for Xiaomi/Redmi/POCO, OPPO/OnePlus/realme, vivo/iQOO, Huawei/Honor, Samsung One UI, and stock Android, including autostart, background pop-ups, lock-screen display, and other manufacturer-specific permissions.
+- **Notifications and alert thresholds**: Customize alert sounds, vibration, Do Not Disturb, and per-source thresholds; when several notifications have sounds, they play one after another in full.
 - **Data sources and customization**: Check source connection status, load earthquake lists online, add custom data sources, and archive or export data locally.
 - **Appearance and languages**: Choose light, dark, system, or pure-black themes, accent colors, and the color-book palette; use the app in Simplified Chinese, Traditional Chinese, English, or Japanese.
 
