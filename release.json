@@ -1,17 +1,17 @@
 {
-  "version": "1.26.224",
-  "tag_name": "v1.26.224",
-  "published_at": "2026-12-25T07:53:33Z",
-  "html_url": "https://github.com/OfkoloBai/OriousQuake/releases/tag/v1.26.224",
+  "version": "1.26.235",
+  "tag_name": "v1.26.235",
+  "published_at": "2026-12-26T03:33:38Z",
+  "html_url": "https://github.com/OfkoloBai/OriousQuake/releases/tag/v1.26.235",
   "apk": {
-    "name": "OriousQuake-1.26.224-release.apk",
-    "url": "https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.224/OriousQuake-1.26.224-release.apk",
-    "size": 3872126,
-    "sha256": "bc26f09416e723ee52587f2132dc5d473a29175eee7501f7cb34f7cef34dc47c"
+    "name": "OriousQuake-1.26.235-release.apk",
+    "url": "https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.235/OriousQuake-1.26.235-release.apk",
+    "size": 3907770,
+    "sha256": "4553fa4c7f227f1d014f06227d8f03093e91cebeb12905dd8a220ad537388e8f"
   },
   "zip": {
-    "name": "OriousQuake-1.26.224-release.zip",
-    "url": "https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.224/OriousQuake-1.26.224-release.zip",
-    "size": 3009020
+    "name": "OriousQuake-1.26.235-release.zip",
+    "url": "https://github.com/OfkoloBai/OriousQuake/releases/download/v1.26.235/OriousQuake-1.26.235-release.zip",
+    "size": 3056959
   }
 }
