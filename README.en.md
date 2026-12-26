@@ -25,14 +25,16 @@ OriousQuake is an Android client for earthquake early warnings (EEW) and rapid e
 
 ## Features
 
-- **Real-time EEW alerts**: Receive EEW reports and get notified through standard notifications, heads-up banners, or full-screen alarms. Revised reports for the same event update the active alarm in place without interrupting its alert sound, while cancellation reports dismiss it.
+- **Real-time EEW alerts**: Receive EEW reports and get notified through standard notifications, heads-up banners, or full-screen alarms. Revised reports for the same event update the active alarm in place without interrupting its alert sound, while cancellation reports dismiss it. Identical EEW reports arriving from different APIs such as Wolfx and WHEWS are deduplicated and merged automatically, with the contributing APIs shown on the event.
 - **Home dashboard and arrival countdown**: See active alerts, recent earthquakes, and data-source status at a glance. Set “My location” to estimate P/S-wave arrival times and start a countdown.
 - **Earthquake information and maps**: Browse multi-source lists with filters, sorting, and search, then switch to a full-screen earthquake distribution map or open detailed epicenter maps colored by magnitude and depth.
 - **Specialized earthquake details**: View JMA seismic intensity and long-period ground-motion classes, CWA intensity distributions, CENC seismic intensity bulletins, and JMA tsunami information and detailed reports. Multiple reports for the same earthquake are grouped automatically.
-- **EEW history and event chains**: Review earlier warnings and revisions, linked into event chains for each earthquake.
+- **EEW history and event chains**: Review earlier warnings and revisions, keep unified records for the same event from different APIs with their contributing sources, and follow linked event chains for each earthquake.
 - **Notifications and alert thresholds**: Customize alert sounds, vibration, Do Not Disturb, and per-source thresholds; when several notifications have sounds, they play one after another in full.
 - **Data sources and customization**: Check source connection status, load earthquake lists online, add custom data sources, and archive or export data locally.
-- **Appearance and languages**: Choose light, dark, system, or pure-black themes, accent colors, and the color-book palette; use the app in Simplified Chinese, Traditional Chinese, English, or Japanese.
+- **Filters and history**: Filter earthquake information and EEW history by magnitude, intensity, and custom date/time ranges, with source filters for EEW; when filters are active, invert the complete filtered result. EEW history includes a draggable scrollbar, and history and archive limits accept direct numeric entry.
+- **Smooth experience**: Enjoy more responsive scrolling through long earthquake lists, smoother filter transitions, and less flicker when switching views.
+- **Appearance and languages**: Choose light, dark, system, or pure-black themes and the color-book palette; custom accent colors support HSV/RGB color pickers, gradient sliders, and hex input. Use the app in Simplified Chinese, Traditional Chinese, English, or Japanese.
 
 ## Screenshots
 
