@@ -65,6 +65,18 @@ OriousQuake 是一款面向 Android 的地震預警（EEW）與地震速報用�
 
 完整更新紀錄與歷史版本見 [Releases](https://github.com/OfkoloBai/OriousQuake/releases)。
 
+## 使用者交流群
+
+想聊聊地震預警、分享使用心得，或回報問題、提出建議？歡迎加入 OriousQuake 使用者交流群。
+
+<div align="center">
+
+<a href="https://qm.qq.com/q/4KWAQNHDiw"><img src="assets/qq-group-qr.png" width="220" alt="OriousQuake 使用者交流群二維碼"></a>
+
+**QQ 群組號碼：1141953411** · [點擊連結加入群聊](https://qm.qq.com/q/4KWAQNHDiw)
+
+</div>
+
 ## 許可協議
 
 OriousQuake 的著作權歸 [Orious Studio](https://github.com/OfkoloBai) 所有，對個人使用者免費：可在自有裝置上安裝並用於個人、非商業用途，歡迎下載使用。

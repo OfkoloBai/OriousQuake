@@ -65,6 +65,18 @@ See [Releases](https://github.com/OfkoloBai/OriousQuake/releases/latest) for the
 
 For the full changelog and earlier versions, see [Releases](https://github.com/OfkoloBai/OriousQuake/releases).
 
+## User Community
+
+Want to talk about earthquake early warnings, share tips, report a problem, or suggest a feature? Join the OriousQuake community on QQ.
+
+<div align="center">
+
+<a href="https://qm.qq.com/q/4KWAQNHDiw"><img src="assets/qq-group-qr.png" width="220" alt="OriousQuake user community QQ group QR code"></a>
+
+**QQ group number: 1141953411** · [Join the group chat](https://qm.qq.com/q/4KWAQNHDiw)
+
+</div>
+
 ## License
 
 OriousQuake is copyrighted by [Orious Studio](https://github.com/OfkoloBai) and offered free of charge to individual users: you may install it on your own devices and use it for personal, non-commercial purposes. You are welcome to download and use it.

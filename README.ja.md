@@ -65,6 +65,18 @@ OriousQuake は Android 向けの地震警報（EEW）・地震速報クライ�
 
 詳細な更新履歴と過去のバージョンは [Releases](https://github.com/OfkoloBai/OriousQuake/releases) をご覧ください。
 
+## ユーザー交流グループ
+
+地震早期警報について話したり、使い方のコツを共有したり、問題の報告や機能の提案をしたりしませんか。OriousQuake ユーザー交流 QQ グループへようこそ。
+
+<div align="center">
+
+<a href="https://qm.qq.com/q/4KWAQNHDiw"><img src="assets/qq-group-qr.png" width="220" alt="OriousQuake ユーザー交流 QQ グループの QR コード"></a>
+
+**QQ グループ番号：1141953411** · [グループチャットに参加](https://qm.qq.com/q/4KWAQNHDiw)
+
+</div>
+
 ## ライセンス
 
 OriousQuake の著作権は [Orious Studio](https://github.com/OfkoloBai) に帰属し、個人ユーザーには無償で提供されます。ご自身の端末にインストールし、個人的・非商業目的でご利用いただけます。ダウンロードしてご利用ください。
