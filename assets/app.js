@@ -51,11 +51,15 @@
   var copyBtn = document.getElementById("copySha");
   var copyText = document.getElementById("copyShaText");
   var shaValue = document.getElementById("shaValue");
+  var groupCopyBtn = document.getElementById("copyGroupNumber");
+  var groupCopyText = document.getElementById("copyGroupNumberText");
+  var groupNumber = document.getElementById("qqGroupNumber");
 
   var shots = gallery ? Array.prototype.slice.call(gallery.querySelectorAll(".shot")) : [];
   var visibleShots = [];
   var currentShotId = null;
   var copyTimer = null;
+  var groupCopyTimer = null;
   var lightboxScrollY = 0;
 
   function normalizeLang(raw) {
@@ -121,6 +125,7 @@
       var key = nodes[i].getAttribute("data-i18n");
       var node = nodes[i];
       if (node === copyText && copyBtn && copyBtn.classList.contains("copied")) continue;
+      if (node === groupCopyText && groupCopyBtn && groupCopyBtn.classList.contains("copied")) continue;
       node.textContent = interpolate(t(key));
     }
 
@@ -390,6 +395,30 @@
         navigator.clipboard.writeText(text).then(function () { markCopied(true); }, function () { markCopied(legacyCopy(text)); });
       } else {
         markCopied(legacyCopy(text));
+      }
+    });
+  }
+
+  /* ---------- Copy QQ group number ---------- */
+  function markGroupCopied(ok) {
+    if (!groupCopyBtn || !groupCopyText || !ok) return;
+    groupCopyBtn.classList.add("copied");
+    groupCopyText.textContent = t("community.copied");
+    if (groupCopyTimer) clearTimeout(groupCopyTimer);
+    groupCopyTimer = setTimeout(function () {
+      groupCopyBtn.classList.remove("copied");
+      groupCopyText.textContent = t("community.copy");
+      groupCopyTimer = null;
+    }, 1800);
+  }
+
+  if (groupCopyBtn && groupNumber) {
+    groupCopyBtn.addEventListener("click", function () {
+      var text = groupNumber.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { markGroupCopied(true); }, function () { markGroupCopied(legacyCopy(text)); });
+      } else {
+        markGroupCopied(legacyCopy(text));
       }
     });
   }

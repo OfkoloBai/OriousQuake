@@ -64,6 +64,7 @@
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.7 7.5 9 4.4-1.3 7.5-4.6 7.5-9V6L12 3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
   <symbol id="i-radio" viewBox="0 0 24 24"><path d="M12 12h.01M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+  <symbol id="i-qr-scan" viewBox="0 0 24 24"><path d="M4 8V6.2A2.2 2.2 0 0 1 6.2 4H8m8 0h1.8A2.2 2.2 0 0 1 20 6.2V8m0 8v1.8a2.2 2.2 0 0 1-2.2 2.2H16M8 20H6.2A2.2 2.2 0 0 1 4 17.8V16m4-4h8"/></symbol>
 </svg>
 
 <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到主要内容</a>
@@ -522,6 +523,51 @@
     </div>
   </section>
 
+  <section class="section section-community" id="community" aria-labelledby="community-title">
+    <div class="container">
+      <div class="community-card reveal">
+        <div class="community-copy">
+          <span class="eyebrow" data-i18n="community.eyebrow">QQ 用户交流群</span>
+          <h2 id="community-title"><span data-i18n="community.title1">来群里，</span><br><em data-i18n="community.title2">聊聊地震预警。</em></h2>
+          <p class="community-lead" data-i18n="community.lead">OriousQuake 用户交流群，聊聊预警与震感、分享使用心得，也欢迎把遇到的问题和好点子带进来。</p>
+
+          <div class="community-topics">
+            <span class="community-topic" data-i18n="community.topic1">预警讨论</span>
+            <span class="community-topic" data-i18n="community.topic2">使用心得</span>
+            <span class="community-topic" data-i18n="community.topic3">功能建议</span>
+          </div>
+
+          <div class="community-id">
+            <div class="community-id-main">
+              <span class="community-id-label" data-i18n="community.numberLabel">QQ 群号</span>
+              <strong id="qqGroupNumber">1141953411</strong>
+            </div>
+            <button class="community-copy-btn" id="copyGroupNumber" type="button" aria-label="复制 QQ 群号" data-i18n-attr="aria-label:community.copyAria">
+              <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span id="copyGroupNumberText" data-i18n="community.copy">复制群号</span>
+            </button>
+          </div>
+
+          <div class="community-actions">
+            <a class="btn btn-primary btn-lg community-join" href="https://qm.qq.com/q/4KWAQNHDiw" target="_blank" rel="noopener">
+              <span data-i18n="community.join">点击链接加入群聊</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+          </div>
+          <p class="community-note" data-i18n="community.note">二维码扫不了？复制群号搜索，或直接点击链接加入。</p>
+        </div>
+
+        <div class="community-qr">
+          <a class="community-qr-card" href="https://qm.qq.com/q/4KWAQNHDiw" target="_blank" rel="noopener" aria-label="扫码或点击加入 OriousQuake 用户交流 QQ 群" data-i18n-attr="aria-label:community.qrAria">
+            <img src="assets/qq-group-qr.png" width="1152" height="1152" alt="OriousQuake 用户交流 QQ 群二维码，群号 1141953411" data-i18n-attr="alt:community.qrAlt" loading="lazy" decoding="async">
+            <span class="community-qr-caption">
+              <svg class="ico" aria-hidden="true"><use href="#i-qr-scan"/></svg>
+              <span data-i18n="community.scan">扫一扫，加入 QQ 群</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -539,6 +585,7 @@
       <a href="#features" data-i18n="nav.features">功能</a>
       <a href="#screenshots" data-i18n="nav.screens">应用截图</a>
       <a href="#download" data-i18n="nav.download">下载</a>
+      <a href="#community" data-i18n="footer.community">用户交流群</a>
       <a href="#sources" data-i18n="nav.sources">数据来源</a>
     </div>
     <div class="footer-col">
